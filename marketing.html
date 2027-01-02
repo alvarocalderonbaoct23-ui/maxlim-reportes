@@ -95,6 +95,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 <div class="row"><button id="bk1">💾 Guardar copia</button><button id="bk2" style="background:transparent;color:var(--ac);border:1px solid var(--bd)">📂 Cargar copia</button></div>
 <input type="file" id="bkf" accept=".json,application/json" hidden>
 <div id="bkmsg" class="note" style="margin-top:8px"></div></div>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">📋 Pegar copia como texto</h2>
+<p class="s" style="margin:0 0 8px">Si copiaste tus datos como texto desde la otra app, pégalos aquí.</p>
+<textarea id="bkpaste" rows="3" placeholder="Pega aquí el texto copiado" style="width:100%;box-sizing:border-box;font:inherit;border-radius:12px;padding:10px"></textarea>
+<div class="row" style="margin-top:8px"><button id="bkcargatxt">Cargar texto pegado</button></div>
+<div id="bktxtmsg" class="note" style="margin-top:8px"></div></div>
 <div class="card"><h2 style="margin:0 0 4px;font-size:18px">📦 Mis productos</h2>
 <p class="s" style="margin:0">Guarda una foto de cada producto. Quedan guardadas en tu teléfono.</p><div id="plist"></div></div>
 <div class="card"><h2 style="margin:0 0 4px;font-size:18px">🔄 Precios desde Pedidos MAXLIM</h2><p class="s" style="margin:0 0 8px">En Pedidos MAXLIM (panel de administración) toca “Copiar precios”. Pega aquí y toca Aplicar.</p><textarea id="pgP" rows="2" placeholder="Pega aquí" style="width:100%;box-sizing:border-box;font:inherit;border-radius:12px;padding:10px"></textarea><button id="apP" type="button" style="margin-top:8px">Aplicar precios</button><p class="s" id="pmP" role="status"></p></div>
@@ -759,14 +764,18 @@ $("bk1").onclick=async()=>{const m=$("bkmsg"),b=$("bk1");b.disabled=true;m.textC
   catch(e){throw e}
  }catch(e){if(e&&e.name==="AbortError")m.textContent="";else m.textContent="No se pudo guardar la copia. "+errTxt(e)}finally{b.disabled=false}};
 $("bk2").onclick=()=>$("bkf").click();
+async function aplicarCopia(o){if(!o||o.app!=="maxlim"||!o.prods)throw new Error("Eso no es una copia de esta app.");let n=0,fot=0;
+ for(const k of PL){const p=o.prods[k];if(!p)continue;const bl=(p.fotos||[]).map(d2b);cat.prods[k]={precio:fmtP(p.precio),tam:p.tam||"",fotos:bl,aros:Array.isArray(p.aros)?p.aros:[]};if(bl.length)cat.prods[k].blob=bl[0];n++;fot+=bl.length}
+ if(Array.isArray(o.combos))cat.combos=o.combos.filter(c=>Array.isArray(c.items)&&c.items.length==3&&c.items.every(x=>PL.includes(x)));
+ if(o.rpre){cat.rpre=o.rpre;$("rpre").value=o.rpre}
+ if(o.datos){$("datos").value=o.datos;try{localStorage.setItem("maxlim-datos",o.datos)}catch(e){}}
+ await guardaCat();pintaProds();pintaCChips();pintaCombos();return{n,fot}}
 $("bkf").onchange=async()=>{const f=$("bkf").files[0],m=$("bkmsg");if(!f)return;m.textContent="Cargando la copia…";
- try{const o=JSON.parse(await f.text());if(!o||o.app!=="maxlim"||!o.prods)throw new Error("Ese archivo no es una copia de esta app.");let n=0,fot=0;
-  for(const k of PL){const p=o.prods[k];if(!p)continue;const bl=(p.fotos||[]).map(d2b);cat.prods[k]={precio:fmtP(p.precio),tam:p.tam||"",fotos:bl,aros:Array.isArray(p.aros)?p.aros:[]};if(bl.length)cat.prods[k].blob=bl[0];n++;fot+=bl.length}
-  if(Array.isArray(o.combos))cat.combos=o.combos.filter(c=>Array.isArray(c.items)&&c.items.length==3&&c.items.every(x=>PL.includes(x)));
-  if(o.rpre){cat.rpre=o.rpre;$("rpre").value=o.rpre}
-  if(o.datos){$("datos").value=o.datos;try{localStorage.setItem("maxlim-datos",o.datos)}catch(e){}}
-  await guardaCat();pintaProds();pintaCChips();pintaCombos();m.textContent="Copia cargada ✔: "+n+" productos y "+fot+" fotos."
- }catch(e){m.textContent="No se pudo cargar: "+(e&&e.message?e.message:"archivo inválido")}$("bkf").value=""};
+ try{const o=JSON.parse(await f.text()),r=await aplicarCopia(o);m.textContent="Copia cargada ✔: "+r.n+" productos y "+r.fot+" fotos."}
+ catch(e){m.textContent="No se pudo cargar: "+(e&&e.message?e.message:"archivo inválido")}$("bkf").value=""};
+$("bkcargatxt").onclick=async()=>{const m=$("bktxtmsg"),txt=$("bkpaste").value.trim();if(!txt){m.textContent="Pega primero el texto.";return}
+ try{const o=JSON.parse(txt),r=await aplicarCopia(o);m.textContent="Cargado ✔: "+r.n+" productos y "+r.fot+" fotos."}
+ catch(e){m.textContent="No se pudo cargar: "+(e&&e.message?e.message:"texto inválido")}};
 </script>
 </body>
 </html>
