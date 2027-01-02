@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script>try{window.claude=parent.claude}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maxlim Marketing IA</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1d2a;--mu:#6b7084;--ac:#5b3df5;--bd:#e3e5ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mu:#9a9fb5;--ac:#8b78ff;--bd:#2d3042;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12131a;--card:#1c1e29;--tx:#eceef7;--mu:#9a9fb5;--ac:#8b78ff;--bd:#2d3042;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}
+p.s{color:var(--mu);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:600;background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:transparent;color:var(--ac);border:1px solid var(--bd);padding:7px 10px;font-size:14px}
+button:disabled{opacity:.5}
+#prev,#prev2,#prev3{max-width:100%;max-height:220px;border-radius:10px;display:none;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{border:1px solid var(--bd);border-radius:20px;padding:5px 11px;font-size:14px;cursor:pointer;user-select:none}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.out h3{margin:0 0 6px;font-size:15px}
+.out pre{white-space:pre-wrap;font:inherit;margin:0 0 10px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+#msg{color:var(--mu);font-size:14px;margin:8px 0}
+.out img{width:100%;height:auto;border-radius:10px;margin-bottom:10px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.dia{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px}.dia.ok{opacity:.55}.dia h3{margin:0 0 4px;font-size:15px}.dia .t{font-size:13px;color:var(--mu)}.dia p{margin:6px 0}.dia label{display:flex;gap:8px;align-items:center;color:var(--tx);margin:10px 0 0;font-size:14px}
+[hidden]{display:none!important}
+#visor{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50}#visor img{max-width:100%;max-height:48vh;border-radius:14px;background:#fff}.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.tab{flex:1 1 28%;padding:10px 2px;font-size:13px;background:transparent;color:var(--ac);border:1px solid var(--bd)}.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fila{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:10px}.fila .th{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:28px}
+.note{font-size:12.5px;color:var(--mu)}
+</style>
+</head>
+<body>
+<main>
+<h1 style="display:flex;align-items:center;gap:12px"><img src="data:image/jpeg;base64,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" alt="MAXLIM" style="width:185px;height:185px;border-radius:30px;flex:none"> Maxlim Marketing IA</h1>
+<p class="s">Sube la foto de tu producto y la IA crea los textos para cada red social.<br>📲 Pedidos por WhatsApp: <b>+502 5572-5079</b></p>
+
+<div class="tabs"><button class="tab on" id="t1">✨ Crear</button><button class="tab" id="t2">📦 Productos</button><button class="tab" id="t3">💬 Clientes</button><button class="tab" id="t4">📋 Catálogo</button><button class="tab" id="t5">🎬 Video</button></div>
+<label style="display:flex;gap:8px;align-items:center;color:var(--tx);font-size:13px;margin:-4px 0 12px"><input type="checkbox" id="ahorro" style="width:auto"> 💡 Modo ahorro: no enviar fotos a la IA (gasta menos de tu límite)</label>
+<section id="v1">
+<div class="card">
+<label>Foto del producto</label>
+<input type="file" id="foto" accept="image/*">
+<img id="prev" alt="Vista previa">
+<label>Segunda foto (combo u oferta, opcional)</label>
+<input type="file" id="foto2" accept="image/*">
+<img id="prev2" alt="Vista previa 2">
+<label>Tercera foto (combo de 3, opcional)</label>
+<input type="file" id="foto3" accept="image/*">
+<img id="prev3" alt="Vista previa 3">
+<label>Producto MAXLIM</label>
+<div class="chips" id="prods"></div>
+<input id="nom" placeholder="Elige uno arriba o escribe otro (ej: Combo limpieza)" style="margin-top:8px">
+<div class="row">
+<div><label>Precio (opcional)</label><input id="pre" placeholder="$0.00"></div>
+<div><label>Tono</label><select id="ton"><option>Divertido</option><option>Profesional</option><option>Persuasivo</option><option>Cercano</option><option>Lujo</option></select></div>
+</div>
+<label>Presentación (tamaño)</label>
+<input id="tam" value="1 galón" placeholder="Ej: 1 galón, 500 ml">
+<label>Oferta / combo a destacar</label>
+<input id="ofe" placeholder="Ej: Detergente + Suavitel + Desinfectante Q100">
+<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="urg" checked style="width:auto"> ⏰ Mostrar “Súper oferta por tiempo limitado”</label>
+<label>Oferta válida hasta (opcional)</label>
+<input type="date" id="hasta">
+<label>Detalles, beneficios, oferta (opcional)</label>
+<textarea id="det" placeholder="Qué lo hace especial, promociones, cómo comprar, tu WhatsApp..."></textarea>
+<label>Redes</label>
+<div class="chips" id="redes"></div>
+<p style="margin:14px 0 0"><button id="go" style="width:100%">✨ Generar publicaciones</button></p>
+<div id="msg"></div>
+</div>
+
+<div class="card">
+<h2 style="margin:0 0 4px;font-size:18px">📅 Calendario semanal</h2>
+<p class="s" style="margin:0 0 10px">Plan de 7 días: qué publicar, en qué red y a qué hora.</p>
+<button id="cal" style="width:100%">🗓️ Crear calendario de la semana</button>
+<div id="calmsg" class="note" style="margin-top:8px"></div>
+<div id="calres"></div>
+</div>
+
+<div id="res"></div>
+</section>
+
+<section id="v2" hidden>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">💾 Copia de seguridad</h2>
+<p class="s" style="margin:0 0 8px">Guarda todas tus fotos, precios y combos en un archivo, y cárgalo en otro navegador o teléfono.</p>
+<div class="row"><button id="bk1">💾 Guardar copia</button><button id="bk2" style="background:transparent;color:var(--ac);border:1px solid var(--bd)">📂 Cargar copia</button></div>
+<input type="file" id="bkf" accept=".json,application/json" hidden>
+<div id="bkmsg" class="note" style="margin-top:8px"></div></div>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">📦 Mis productos</h2>
+<p class="s" style="margin:0">Guarda una foto de cada producto. Quedan guardadas en tu teléfono.</p><div id="plist"></div></div>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">🔄 Precios desde Pedidos MAXLIM</h2><p class="s" style="margin:0 0 8px">En Pedidos MAXLIM (panel de administración) toca “Copiar precios”. Pega aquí y toca Aplicar.</p><textarea id="pgP" rows="2" placeholder="Pega aquí" style="width:100%;box-sizing:border-box;font:inherit;border-radius:12px;padding:10px"></textarea><button id="apP" type="button" style="margin-top:8px">Aplicar precios</button><p class="s" id="pmP" role="status"></p></div>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">🎁 Mis combos de 3</h2>
+<p class="s" style="margin:0 0 8px">Elige 3 productos y el precio del combo.</p>
+<div class="chips" id="cchips"></div>
+<input id="cpre" placeholder="Precio del combo (si lo dejas vacío usa Q130)" style="margin-top:8px">
+<button id="cadd" style="width:100%;margin-top:8px">➕ Guardar combo</button><div id="cmsg" class="note" style="margin-top:6px"></div><div id="clist"></div></div>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">📆 Semana lista</h2>
+<p class="s" style="margin:0 0 8px">Crea de una vez los 7 afiches y textos de la semana (productos y combos) con tus fotos guardadas. Usa 7 consultas de IA.</p>
+<button id="sem" style="width:100%">📆 Crear mi semana</button></div>
+
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">🎲 Combo sorpresa</h2>
+<p class="s" style="margin:0 0 8px">La app elige 3 productos al azar (de los que tienen foto) y crea el afiche de la promo.</p>
+<input id="rpre" placeholder="Precio del combo (si lo dejas vacío usa Q130)">
+<label style="margin-top:8px">¿Cuántos afiches?</label>
+<select id="rn"><option value="1">1 afiche</option><option value="3">3 afiches distintos</option><option value="5">5 afiches distintos</option></select>
+<button id="rand" style="width:100%;margin-top:10px">🎲 Crear afiche al azar</button></div>
+
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">⚡ Publicaciones automáticas</h2>
+<p class="s" style="margin:0 0 8px">Crea el afiche y los textos de cada producto y combo guardado, para las redes que marcaste en “Crear”. Usa una consulta de IA por cada uno.</p>
+<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="aurg" checked style="width:auto"> ⏰ Súper oferta por tiempo limitado en los combos</label>
+<button id="auto" style="width:100%;margin-top:10px">⚡ Generar todo</button><div id="amsg" class="note" style="margin-top:8px"></div></div>
+<div id="ares"></div>
+</section>
+
+<div id="visor" hidden><b id="vtit" style="color:#fff;font-size:17px;text-align:center"></b><img id="vimg" alt="Foto guardada"><div id="vmsg" style="color:#fff;font-size:14px;text-align:center;min-height:18px"></div>
+<input id="vnom" placeholder="Nombre o aroma de esta foto (ej. Manzana verde)" style="max-width:420px;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:0;font:inherit">
+<div class="row" style="max-width:420px;width:100%"><button id="vprev">◀ Anterior</button><button id="vnext">Siguiente ▶</button></div>
+<div class="row" style="max-width:420px;width:100%"><button id="vdl">💾 Descargar</button><button id="vmain" style="background:#f5a623;color:#1b1d2a">⭐ Principal</button></div>
+<div class="row" style="max-width:420px;width:100%"><button id="vdel" style="background:#e11d2e">🗑 Quitar</button><button id="vx" style="background:#fff;color:#1b1d2a">✖ Cerrar</button></div></div>
+
+<section id="v3" hidden>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">💬 Respuestas a clientes</h2>
+<p class="s" style="margin:0">Pega lo que te escribió el cliente y la IA te da la respuesta lista para enviar.</p>
+<label>Mensaje del cliente</label><textarea id="cmsgin" placeholder="Ej: Hola, ¿cuánto cuesta el detergente y hacen envíos?"></textarea>
+<label>Mis datos del negocio (envío, horario, pagos)</label><textarea id="datos" placeholder="Ej: Envíos en mi zona, horario 8 a 5, pago contra entrega"></textarea>
+<button id="resp" style="width:100%;margin-top:10px">💬 Crear respuesta</button><div id="rmsg2" class="note" style="margin-top:8px"></div></div>
+<div id="rres"></div>
+</section>
+
+<section id="v4" hidden>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">📋 Catálogo de precios</h2>
+<p class="s" style="margin:0 0 10px">Crea un catálogo en imagen y PDF con todos tus productos y aromas, precios y combos, con enlace y QR a tu app de pedidos. Mándalo por WhatsApp o ponlo en tu estado.</p>
+<button id="catb" style="width:100%">📋 Crear catálogo</button><div id="catmsg" class="note" style="margin-top:8px"></div></div>
+<div id="catres"></div>
+</section>
+
+<section id="v5" hidden>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">🎬 Video con mis fotos</h2>
+<p class="s" style="margin:0">La app arma un video vertical (TikTok, Reels, estados) con tus fotos guardadas. Lleva música alegre incluida (puedes quitarla abajo y ponerle tu propia música en TikTok).</p>
+<label>¿Qué video quieres?</label><select id="vtipo"><option value="producto">Un solo producto (tú eliges la foto)</option><option value="combo">Combo de 3 al azar</option><option value="todos">Todos mis productos</option></select>
+<div id="vprodbox"><label>Producto</label><select id="vprod"></select><p class="s" style="margin:8px 0 4px">Toca la foto o aroma que quieres en el video (hasta 5). Si no tocas ninguna, usa las primeras 5.</p><div id="vfotos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div></div>
+<label>Frase de inicio</label><input id="vfrase" value="Limpieza total para tu hogar">
+<label>Oferta o texto final (opcional)</label><input id="vofe" placeholder="Ej: Combo Q100">
+<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="vurg" checked style="width:auto"> ⏰ Súper oferta (usa la fecha de “Crear” si la pusiste)</label>
+<label>Duración del video</label><select id="vdur"><option value="0">Automática (2.4 s por foto)</option><option value="15">15 segundos</option><option value="20" selected>20 segundos (para la locución)</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">60 segundos</option></select>
+<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="vmus" checked style="width:auto"> 🎵 Con música</label>
+<button id="vgo" style="width:100%;margin-top:10px">🎬 Crear video</button><div id="vidmsg" class="note" style="margin-top:8px"></div></div>
+<button id="vguiob" class="g" style="width:100%;margin:10px 0 0">🎥 Guion para grabar a una persona usando el producto</button><button id="vpromb" class="g" style="width:100%;margin:10px 0 0">🤖 Prompts para video con IA (todos los productos)</button><div id="vprom"></div>
+<div id="vguion"></div>
+<div id="vres"></div>
+<div class="card"><h2 style="margin:0 0 4px;font-size:18px">🧠 Idea → guion y prompt para IA de video</h2>
+<p class="s" style="margin:0">Cuéntame tu idea y te doy el guion escena por escena y los prompts listos para pegar en una herramienta de video con IA.</p>
+<label>Tu idea</label><textarea id="videa" placeholder="Ej: una mamá lava la ropa y se sorprende con el aroma del detergente"></textarea>
+<label>Duración</label><select id="vdur"><option value="15">15 segundos</option><option value="30">30 segundos</option></select>
+<button id="vidgo" style="width:100%;margin-top:10px">🧠 Crear guion y prompt</button><div id="vmsg2" class="note" style="margin-top:8px"></div></div>
+<div id="vres2"></div>
+</section>
+
+<p class="note">Publicar: esta app prepara el contenido y lo abre en WhatsApp o en el menú compartir de tu teléfono (Instagram, Facebook, TikTok). La publicación automática en cada red requiere conectar sus APIs oficiales en una app aparte.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const REDES=["Instagram","Facebook","TikTok","WhatsApp","X"];
+const sel=new Set(["Instagram","Facebook","WhatsApp"]);
+const $=id=>document.getElementById(id);
+async function GUARDAR_ARCHIVO(blob,nombre){
+ try{const dl=await claude.use("downloads");if(dl){await dl.save({filename:nombre,data:blob});return}}catch(e){}
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+let file=null,file2=null,file3=null;
+REDES.forEach(r=>{const c=document.createElement("span");c.className="chip"+(sel.has(r)?" on":"");c.textContent=r;
+c.onclick=()=>{sel.has(r)?sel.delete(r):sel.add(r);c.classList.toggle("on")};$("redes").appendChild(c)});
+const PRODS=["Detergente líquido","Desinfectante","Jabón de manos","Suavizante de ropa","Jabón de trastes","Desengrasante Automotriz","Aromatizante para Carro","Abrillantador y Protector para Tablero","Gel Abrillantador para Llantas","Shampoo Abrillantador","Combo MAXLIM"];
+PRODS.forEach(p=>{const c=document.createElement("span");c.className="chip";c.textContent=p;
+c.onclick=()=>{[...$("prods").children].forEach(x=>x.classList.remove("on"));c.classList.add("on");$("nom").value=p=="Combo MAXLIM"?"Combo de productos MAXLIM (detergente, suavizante, lavavajillas, desinfectante y jabón de manos)":"MAXLIM "+p;usarGuardado(p)};
+$("prods").appendChild(c)});
+async function usarGuardado(p){try{const it=cat.prods[p];if(!it||!it.blob)return;file=new File([it.blob],"guardada.jpg",{type:"image/jpeg"});const pv=$("prev");pv.src=URL.createObjectURL(file);pv.style.display="block";if(it.precio)$("pre").value=it.precio;if(it.tam)$("tam").value=it.tam}catch(e){}}
+$("foto2").onchange=e=>{file2=e.target.files[0]||null;const p=$("prev2");if(file2){p.src=URL.createObjectURL(file2);p.style.display="block"}else p.style.display="none"};
+$("foto3").onchange=e=>{file3=e.target.files[0]||null;const p=$("prev3");if(file3){p.src=URL.createObjectURL(file3);p.style.display="block"}else p.style.display="none"};
+$("foto").onchange=e=>{file=e.target.files[0]||null;const p=$("prev");
+if(file){p.src=URL.createObjectURL(file);p.style.display="block"}else p.style.display="none"};
+
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function loadImg(f){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}
+async function afiche(f,tit,precio,tam,pts,ofe,f2,f3,urg,lbl){
+ const W=1080,H=1350,F="system-ui,sans-serif",NV="#0b2a5b",PK="#e6195f",c=document.createElement("canvas");c.width=W*2;c.height=H*2;const x=c.getContext("2d");x.scale(2,2);
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#d9f3ff");x.fillStyle=g;x.fillRect(0,0,W,H);
+ [[960,180,140],[90,1010,110],[1000,760,70],[130,330,60]].forEach(b=>{x.fillStyle="rgba(120,200,240,.18)";x.beginPath();x.arc(b[0],b[1],b[2],0,7);x.fill();x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=6;x.beginPath();x.arc(b[0],b[1],b[2]-10,3.6,4.7);x.stroke()});
+ x.textAlign="center";x.fillStyle="#0a5bd7";x.font=`900 34px ${F}`;x.fillText("MAXLIM · LIMPIEZA TOTAL",W/2,68);
+ x.font=`900 84px ${F}`;let ls=[],cur="";tit.split(" ").forEach(p=>{const t=cur?cur+" "+p:p;if(x.measureText(t).width>980&&cur){ls.push(cur);cur=p}else cur=t});ls.push(cur);
+ ls=ls.slice(0,2);ls.forEach((l,i)=>{x.fillStyle=i?PK:NV;x.fillText(l,W/2,160+i*94)});
+ const imgs=[];for(const q of [f,f2,f3])if(q)imgs.push(await loadImg(q));
+ const cover=(m,a,b,w,h)=>{x.save();x.shadowColor="rgba(11,42,91,.3)";x.shadowBlur=36;x.shadowOffsetY=14;x.fillStyle="#fff";rr(x,a-8,b-8,w+16,h+16,44);x.fill();x.restore();
+  x.save();rr(x,a,b,w,h,36);x.clip();const rc=Math.max(w/m.width,h/m.height);try{x.filter="blur(22px)"}catch(e){}x.drawImage(m,a+(w-m.width*rc)/2,b+(h-m.height*rc)/2,m.width*rc,m.height*rc);x.filter="none";x.fillStyle="rgba(255,255,255,.55)";x.fillRect(a,b,w,h);const r=Math.min(w/m.width,h/m.height),iw=m.width*r,ih=m.height*r;x.drawImage(m,a+(w-iw)/2,b+(h-ih)/2,iw,ih);x.restore()};
+ const fit=(m,cx,cy,mw,mh,ang)=>{const r=Math.min(mw/m.width,mh/m.height),w=m.width*r,h=m.height*r;x.save();x.translate(cx,cy);x.rotate(ang||0);x.save();x.shadowColor="rgba(11,42,91,.35)";x.shadowBlur=34;x.shadowOffsetY=14;x.fillStyle="#fff";rr(x,-w/2-9,-h/2-9,w+18,h+18,36);x.fill();x.restore();x.save();rr(x,-w/2,-h/2,w,h,28);x.clip();x.drawImage(m,-w/2,-h/2,w,h);x.restore();x.restore()};
+ const P=(pts&&pts.length?pts:["Limpieza total","Aroma agradable","Rinde más"]).slice(0,3);
+ const plus=(cx,cy,r)=>{x.fillStyle=PK;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=7;x.stroke();x.fillStyle="#fff";x.textAlign="center";x.font=`900 ${r*1.5}px ${F}`;x.fillText("+",cx,cy+r*.52)};
+ const fila=y=>P.forEach((t,i)=>{const px=62+i*330;x.textAlign="left";x.fillStyle="#12a150";x.font=`900 34px ${F}`;x.fillText("✔",px,y);
+  let fs=30;x.fillStyle=NV;do{x.font=`800 ${fs}px ${F}`;fs--}while(x.measureText(t).width>255&&fs>16);x.fillText(t,px+44,y)});
+ if(imgs.length==3){
+  fit(imgs[0],182,570,340,470,-.04);fit(imgs[2],898,570,340,470,.04);fit(imgs[1],540,570,430,580,0);
+  plus(330,570,28);plus(750,570,28);
+  const pm=(ofe||"").match(/Q\s?\d+([.,]\d+)?/i);
+  if(pm){x.save();x.translate(540,843);x.scale(.7,.7);x.rotate(-.08);x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=18;x.fillStyle="#ffd400";x.beginPath();
+   for(let i=0;i<32;i++){const a=i*Math.PI/16,q=i%2?92:112;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.fill();x.shadowBlur=0;
+   const pt=pm[0].replace(/\s/g,"").toUpperCase();x.fillStyle="#d1001f";x.textAlign="center";x.font=`900 30px ${F}`;x.fillText("COMBO",0,-22);x.font=`900 ${pt.length>4?50:64}px ${F}`;x.fillText(pt,0,40);x.restore()}
+  fila(1050);
+  if(urg){x.save();x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=16;x.fillStyle="#ffd400";rr(x,50,925,980,82,41);x.fill();x.restore();x.fillStyle="#d1001f";x.textAlign="center";let fz=44;const tt=hastaTxt()?"⏰ ¡SÚPER OFERTA HASTA EL "+hastaTxt().toUpperCase()+"!":"⏰ ¡SÚPER OFERTA POR TIEMPO LIMITADO!";do{x.font=`900 ${fz}px ${F}`;fz-=2}while(x.measureText(tt).width>930&&fz>24);x.fillText(tt,W/2,981)}
+ }else if(imgs.length==2){
+  fit(imgs[0],285,620,450,640,-.03);fit(imgs[1],795,620,450,640,.03);plus(540,620,46);fila(1010);
+ }else{
+  fit(imgs[0],370,680,650,770,0);
+  if(precio){x.fillStyle="#0a5bd7";x.beginPath();x.arc(885,430,135,0,7);x.fill();x.lineWidth=10;x.strokeStyle="#fff";x.stroke();
+   x.fillStyle="#fff";x.textAlign="center";x.font=`800 34px ${F}`;x.fillText("SOLO",885,392);x.font=`900 ${precio.length>5?58:86}px ${F}`;x.fillText(precio,885,478)}
+  P.forEach((t,i)=>{const y=650+i*68;x.textAlign="left";x.fillStyle="#12a150";x.font=`900 36px ${F}`;x.fillText("✔",722,y);
+   let fs=32;x.fillStyle=NV;do{x.font=`800 ${fs}px ${F}`;fs--}while(x.measureText(t).width>270&&fs>16);x.fillText(t,768,y)});
+  if(tam){x.textAlign="center";x.fillStyle="#fff";x.strokeStyle=PK;x.lineWidth=6;rr(x,735,880,290,86,43);x.fill();x.stroke();x.fillStyle=PK;x.font=`900 42px ${F}`;x.fillText(tam.toUpperCase().slice(0,12),880,938)}
+ }
+ const gb=x.createLinearGradient(50,0,1030,0);gb.addColorStop(0,"#ff2d78");gb.addColorStop(1,"#e6195f");
+ x.save();x.shadowColor="rgba(230,25,95,.35)";x.shadowBlur=22;x.fillStyle=gb;rr(x,50,1085,980,115,30);x.fill();x.restore();
+ x.textAlign="center";x.fillStyle="#fff";x.font=`800 30px ${F}`;x.fillText(lbl||(urg&&imgs.length<3?"⏰ SÚPER OFERTA · "+(hastaTxt()?"HASTA EL "+hastaTxt().toUpperCase():"TIEMPO LIMITADO"):"🎁 COMBO CON DESCUENTO"),W/2,1128);
+ const t=(ofe||"Arma tu combo MAXLIM").toUpperCase();let fs=52;do{x.font=`900 ${fs}px ${F}`;fs-=2}while(x.measureText(t).width>920&&fs>14);x.fillText(t,W/2,1180);
+ x.fillStyle="#25d366";rr(x,50,1212,980,125,62);x.fill();
+ const qs=dibujaQR(x,880,1220,108,"https://maxlim.netlify.app"),cx=qs?465:W/2;
+ x.fillStyle="#fff";x.textAlign="center";x.font=`800 28px ${F}`;x.fillText("PIDE EN LÍNEA · WHATSAPP 5572-5079",cx,1252);
+ x.font=`900 ${qs?52:56}px ${F}`;x.fillText("maxlim.netlify.app",cx,1304);
+ return new Promise(ok=>c.toBlob(b=>ok(b),"image/jpeg",.95));
+}
+function card(red,texto){
+ const d=document.createElement("div");d.className="card out";
+ const h=document.createElement("h3");h.textContent=red;
+ const pre=document.createElement("pre");pre.textContent=texto;
+ const a=document.createElement("div");a.className="acts";
+ const mk=(t,f)=>{const b=document.createElement("button");b.className="g";b.textContent=t;b.onclick=f;a.appendChild(b)};
+ mk("📋 Copiar",async()=>{try{await navigator.clipboard.writeText(texto);$("msg").textContent="Copiado ✔"}catch(e){$("msg").textContent="No se pudo copiar; selecciona el texto."}});
+ const aviso=m=>{$("msg").textContent=m};
+ const copiar=async()=>{try{await navigator.clipboard.writeText(texto);return true}catch(e){return false}};
+ const abrir=async url=>{const ok=await copiar();let w=null;try{w=window.open(url,"_blank")}catch(e){}
+  aviso(w?"Abriendo WhatsApp…":(ok?"Texto copiado ✔. Abre WhatsApp y pégalo.":"No se pudo abrir WhatsApp aquí. Usa Copiar y pégalo en WhatsApp."))};
+ mk("💾 Guardar imagen",async()=>{if(!cf){aviso("La imagen aún se está creando…");return}
+  try{await GUARDAR_ARCHIVO(cf,"maxlim-publicacion.jpg");aviso("Imagen guardada ✔")}catch(e){aviso("No se pudo guardar.")}});
+ mk("📤 Compartir",async()=>{
+  const ff=cf||file,o={text:texto};
+  try{if(navigator.share){if(ff&&navigator.canShare&&navigator.canShare({files:[ff]}))o.files=[ff];await navigator.share(o);return}}catch(e){if(e&&e.name==="AbortError")return}
+  const ok=await copiar();aviso(ok?"Aquí no se puede compartir directo. Texto copiado ✔: usa Guardar imagen y publícalo en la red.":"No se pudo compartir. Usa Guardar imagen y Copiar.")});
+ mk("📲 A mi WhatsApp",()=>abrir("https://wa.me/50255725079?text="+encodeURIComponent(red+"\n\n"+texto)));
+ d.append(h);let cf=null;
+ if(file&&!red.startsWith("💡")){const im=document.createElement("img");im.alt="Publicación";d.appendChild(im);
+  afiche(file,window.TIT||"MAXLIM",$("pre").value.trim(),$("tam").value.trim(),window.PTS,$("ofe").value.trim(),file2,file3,$("urg").checked).then(b=>{cf=new File([b],"maxlim-publicacion.jpg",{type:"image/jpeg"});im.src=URL.createObjectURL(cf)}).catch(()=>{im.src=URL.createObjectURL(file)})}
+ d.append(pre,a);return d;
+}
+
+$("go").onclick=async()=>{
+ const nom=$("nom").value.trim();
+ if(!nom&&!file){$("msg").textContent="Agrega una foto o el nombre del producto.";return}
+ if(!sel.size){$("msg").textContent="Elige al menos una red.";return}
+ const btn=$("go");btn.disabled=true;$("msg").textContent="Generando…";$("res").innerHTML="";
+ try{
+  const sample=await claude.use("sample");
+  if(!sample){$("msg").textContent="La IA no está disponible en esta vista.";return}
+  const redes=[...sel];
+  const prompt=`Eres experto en marketing digital para pequeños negocios en Latinoamérica. Marca: MAXLIM, productos de limpieza del hogar (detergente líquido, desinfectante, jabón de manos, suavizante de ropa, lavavajillas). Resalta limpieza, aroma, rendimiento, precio accesible y confianza para la familia; sugiere combos y ofertas cruzadas entre productos.
+Producto: ${nom||"(ver foto)"}.${file2||file3?" Las fotos muestran los productos del combo ("+([file,file2,file3].filter(Boolean).length)+" productos); menciona todos.":""} Precio: ${$("pre").value||"no indicado"}. Detalles: ${$("det").value||"ninguno"}. Tono: ${$("ton").value}. Presentación: ${$("tam").value||"no indicada"} (dila exactamente así: si es galón di "galón", nunca la conviertas a litros ni inventes tamaños, cantidades o medidas que no estén aquí). Oferta a destacar: ${$("ofe").value||"combo MAXLIM con descuento (no inventes porcentajes ni montos)"}; inclúyela de forma prominente en cada publicación.${$("urg").checked?" Es una SÚPER OFERTA POR TIEMPO LIMITADO: transmite urgencia"+plazoTxt()+"":""}
+Crea publicaciones en español para: ${redes.join(", ")}. Adapta formato y largo a cada red (Instagram: gancho + emojis + hashtags; Facebook: más explicativo; TikTok: guion corto de video de 15s con gancho; WhatsApp: mensaje corto para estado o difusión; X: máx 270 caracteres). Incluye llamada a la acción para atraer clientes y termina cada publicación invitando a pedir por WhatsApp al +502 5572-5079 (Guatemala; escribe el número tal cual, sin inventar otros datos de contacto). Si hay foto, descríbela y úsala.
+Responde SOLO un JSON con esta forma: {${redes.map(r=>`"${r}":"texto"`).join(",")},"ideas":"3 ideas breves para atraer más clientes","titulo":"gancho llamativo de máximo 5 palabras para el afiche, sin emojis","puntos":["beneficio de máx 3 palabras","beneficio de máx 3 palabras","beneficio de máx 3 palabras"]}`;
+  const opts={};
+  if(file&&!$("ahorro").checked&&(await sample.limits()).images)opts.images=[file,file2,file3].filter(Boolean);
+  const j=await sample.json(prompt,opts);window.TIT=String(j.titulo||nom||"MAXLIM").toUpperCase();window.PTS=Array.isArray(j.puntos)?j.puntos.map(String):null;
+  redes.forEach(r=>{if(j[r])$("res").appendChild(card(r,conEnlace(String(j[r]),nom||"MAXLIM",r)))});
+  if(j.ideas)$("res").appendChild(card("💡 Ideas para atraer clientes",String(j.ideas)));
+  $("msg").textContent="";
+ }catch(e){$("msg").textContent=errTxt(e);}
+ finally{btn.disabled=false}
+};
+function diasSemana(){const N=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],r=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);r.push(N[d.getDay()]+" "+d.getDate()+" "+M[d.getMonth()])}return r}
+let calData=null;
+function stGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function stSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function usarProducto(p){const ch=[...$("prods").children].find(c=>String(p).toLowerCase().includes(c.textContent.toLowerCase()));if(ch)ch.click();else $("nom").value=p}
+function pintaCal(){const box=$("calres");box.innerHTML="";if(!calData)return;
+ let done={};try{done=JSON.parse(stGet("maxlim-cal-done")||"{}")}catch(e){}
+ calData.forEach(d=>{const k=String(d.dia),el=document.createElement("div");el.className="dia"+(done[k]?" ok":"");
+  const mk=(tag,txt,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e};
+  const a=document.createElement("div");a.className="acts";
+  const b1=mk("button","🚀 Crear esta publicación","g");b1.onclick=()=>{usarProducto(d.producto);$("det").value=String(d.idea||"");window.scrollTo({top:0,behavior:"smooth"});$("msg").textContent="Listo: sube la foto y toca Generar."};
+  const b2=mk("button","📋 Copiar texto","g");b2.onclick=async()=>{try{await navigator.clipboard.writeText(String(d.texto));$("calmsg").textContent="Copiado ✔"}catch(e){$("calmsg").textContent="No se pudo copiar."}};
+  a.append(b1,b2);
+  const lb=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";cb.style.width="auto";cb.checked=!!done[k];
+  cb.onchange=()=>{done[k]=cb.checked;stSet("maxlim-cal-done",JSON.stringify(done));el.classList.toggle("ok",cb.checked)};lb.append(cb," Ya lo publiqué");
+  el.append(mk("h3",k+" · "+d.producto),mk("div",d.red+" · "+d.formato+" · ⏰ "+d.hora,"t"),mk("p","💡 "+d.idea),mk("p","✍️ "+d.texto),a,lb);box.appendChild(el)})}
+try{calData=JSON.parse(stGet("maxlim-cal")||"null")}catch(e){calData=null}
+pintaCal();
+$("cal").onclick=async()=>{const b=$("cal");b.disabled=true;$("calmsg").textContent="Creando tu calendario…";
+ try{const sample=await claude.use("sample");if(!sample){$("calmsg").textContent="La IA no está disponible en esta vista.";return}
+  const dias=diasSemana();
+  const prompt=`Eres experto en marketing digital para negocios pequeños en Guatemala. Marca: MAXLIM, productos de limpieza del hogar. Crea un calendario de contenido de 7 días para Instagram, Facebook, TikTok y WhatsApp.
+Días: ${dias.join("; ")}.
+Productos (en "producto" usa SOLO estos nombres exactos): ${PRODS.join(", ")}.
+Oferta actual: ${$("ofe").value||"ninguna indicada"}. Presentación: ${$("tam").value||"no indicada"}. Pedidos por WhatsApp +502 5572-5079.
+Reglas: reparte los productos en la semana; alterna formatos (foto, afiche de oferta, video corto de TikTok, historia, mensaje de WhatsApp); incluye 1 combo y 1 contenido de consejos de limpieza; no inventes precios, descuentos, fechas límite ni datos que no estén aquí; sugiere horas realistas (por ejemplo 12:00 o 19:30).
+Responde SOLO un JSON: {"dias":[{"dia":"igual que en Días","producto":"...","red":"...","formato":"...","hora":"...","idea":"qué mostrar o grabar, en una frase","texto":"texto corto listo para publicar con llamada a WhatsApp"}]} con exactamente 7 elementos.`;
+  const j=await sample.json(prompt);
+  calData=(j.dias||[]).slice(0,7);stSet("maxlim-cal",JSON.stringify(calData));stSet("maxlim-cal-done","{}");pintaCal();$("calmsg").textContent=calData.length?"":"No se pudo armar el calendario, intenta de nuevo."
+ }catch(e){$("calmsg").textContent=errTxt(e)}finally{b.disabled=false}};
+let cat={prods:{},combos:[]};
+function DBopen(){return new Promise((ok,no)=>{const r=indexedDB.open("maxlim",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function DBget(k){const d=await DBopen();return new Promise((ok,no)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function DBset(k,v){const d=await DBopen();return new Promise((ok,no)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})}
+async function guardaCat(){try{await DBset("catalogo",cat)}catch(e){$("amsg").textContent="Este navegador no deja guardar: las fotos duran mientras la app esté abierta."}}
+async function reducir(f,max=1000){const im=await loadImg(f),r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(b=>ok(b),"image/jpeg",.88))}
+const PL=PRODS.filter(n=>n!=="Combo MAXLIM"),CARW=["Desengrasante Automotriz","Aromatizante para Carro","Abrillantador y Protector para Tablero","Gel Abrillantador para Llantas","Shampoo Abrillantador"],PLIMP=PL.filter(n=>!CARW.includes(n));
+const mk=(tag,txt,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function fotosDe(n){const it=cat.prods[n]||{};return it.fotos&&it.fotos.length?it.fotos:(it.blob?[it.blob]:[])}
+const fmtP=p=>{p=String(p==null?"":p).trim();return /^\d+(\.\d+)?$/.test(p)?"Q"+p:p};
+function arosDe(n){const it=cat.prods[n]||{},a=it.aros||[];return fotosDe(n).map((_,i)=>a[i]||"")}
+async function setFotos(n,f,aros){const it=cat.prods[n]=cat.prods[n]||{};it.fotos=f;if(aros)it.aros=aros;if(f.length)it.blob=f[0];else{delete it.blob;cat.combos=cat.combos.filter(c=>!c.items.includes(n))}await guardaCat();pintaProds();pintaCChips();pintaCombos()}
+document.addEventListener("DOMContentLoaded",()=>{});
+function aplicaPrecios(){const m=document.getElementById("pmP");try{const o=JSON.parse(document.getElementById("pgP").value.trim());if(!o||!o.precios)throw 0;let n=0;PL.forEach(k=>{const v=+o.precios[k];if(v>0){cat.prods[k]=Object.assign(cat.prods[k]||{},{precio:"Q"+v});n++}});guardaCat();pintaProds();m.textContent="Listo ✔ Precio actualizado en "+n+" producto(s).";document.getElementById("pgP").value=""}catch(e){m.textContent="No pude leer lo pegado. Copia otra vez desde Pedidos MAXLIM."}}
+function pintaProds(){const box=$("plist");box.innerHTML="";
+ PL.forEach(n=>{const it=cat.prods[n]||{},fs=fotosDe(n),row=mk("div",null,"fila");
+  let th;if(fs.length){th=document.createElement("img");th.src=URL.createObjectURL(fs[0]);th.className="th";th.style.cursor="pointer";th.onclick=()=>abrirVisor(n,0)}else th=mk("div","📷","th");
+  const r=document.createElement("div");
+  const pr=document.createElement("input");pr.placeholder="Precio (Q40)";pr.value=it.precio||"";
+  const tm=document.createElement("input");tm.placeholder="Tamaño (1 galón)";tm.value=it.tam||"";
+  const sv=()=>{cat.prods[n]=Object.assign(cat.prods[n]||{},{precio:fmtP(pr.value),tam:tm.value.trim()});pr.value=fmtP(pr.value);guardaCat()};pr.onchange=sv;tm.onchange=sv;
+  const two=mk("div",null,"row");two.style.marginTop="6px";two.append(pr,tm);
+  const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.multiple=true;fi.hidden=true;
+  fi.onchange=async()=>{const arr=[...fi.files];if(!arr.length)return;sv();try{const nuevas=[];for(const f of arr)nuevas.push(await reducir(f));await setFotos(n,[...fotosDe(n),...nuevas],[...arosDe(n),...nuevas.map(()=>"")])}catch(e){$("amsg").textContent="No se pudo leer la foto."}};
+  const pl=k=>k+" foto"+(k>1?"s":"");
+  const a=mk("div",null,"acts");a.style.marginTop="8px";
+  const b1=mk("button",fs.length?"➕ Otra foto":"➕ Agregar foto","g");b1.onclick=()=>fi.click();a.append(b1);
+  const st=mk("div",fs.length?"✔ "+pl(fs.length)+" guardada"+(fs.length>1?"s":"")+" en tu teléfono":"Sin foto todavía","note");st.style.marginTop="6px";
+  const bs=mk("button","💾 Guardar","g");bs.onclick=async()=>{sv();await guardaCat();const k=fotosDe(n).length;st.textContent=k?"✔ Guardado ("+pl(k)+")":"✔ Precio y tamaño guardados (falta la foto)"};a.append(bs);
+  if(fs.length){const bv=mk("button","👁 Ver fotos"+(fs.length>1?" ("+fs.length+")":""),"g");bv.onclick=()=>abrirVisor(n,0);a.append(bv)}
+  r.append(mk("b",n),two,a,st,fi);row.append(th,r);box.appendChild(row)})}
+let csel=new Set();
+let vN=null,vI=0;
+function abrirVisor(n,i){vN=n;vI=i||0;$("visor").hidden=false;pintaVisor()}
+function pintaVisor(){const f=fotosDe(vN);if(!f.length){$("visor").hidden=true;return}
+ vI=Math.max(0,Math.min(vI,f.length-1));
+ $("vtit").textContent=vN+" · foto "+(vI+1)+" de "+f.length+(vI==0?" (principal)":"");$("vimg").src=URL.createObjectURL(f[vI]);$("vmsg").textContent="";$("vnom").value=arosDe(vN)[vI]||"";
+ $("vprev").style.visibility=vI>0?"visible":"hidden";$("vnext").style.visibility=vI<f.length-1?"visible":"hidden";$("vmain").style.display=vI==0?"none":""}
+$("vnom").oninput=()=>{const it=cat.prods[vN]=cat.prods[vN]||{},a=arosDe(vN);a[vI]=$("vnom").value.trim();it.aros=a};$("vnom").onchange=()=>{guardaCat();$("vmsg").textContent="Nombre guardado ✔"};
+$("vprev").onclick=()=>{vI--;pintaVisor()};$("vnext").onclick=()=>{vI++;pintaVisor()};
+$("vdl").onclick=async()=>{const f=fotosDe(vN)[vI];try{await GUARDAR_ARCHIVO(f,"maxlim-"+vN.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+"-"+(vI+1)+".jpg");$("vmsg").textContent="Imagen guardada ✔"}catch(e){$("vmsg").textContent="No se pudo descargar."}};
+$("vmain").onclick=async()=>{const f=fotosDe(vN).slice(),a=arosDe(vN),x=f.splice(vI,1)[0],xa=a.splice(vI,1)[0];f.unshift(x);a.unshift(xa);vI=0;await setFotos(vN,f,a);pintaVisor();$("vmsg").textContent="Ahora es la foto principal ✔"};
+$("vdel").onclick=async()=>{const f=fotosDe(vN).slice(),a=arosDe(vN);f.splice(vI,1);a.splice(vI,1);await setFotos(vN,f,a);pintaVisor()};
+$("vx").onclick=()=>{$("visor").hidden=true};
+function pintaCChips(){const box=$("cchips");box.innerHTML="";
+ PL.filter(n=>cat.prods[n]&&cat.prods[n].blob).forEach(n=>{const c=mk("span",n,"chip"+(csel.has(n)?" on":""));
+  c.onclick=()=>{if(csel.has(n))csel.delete(n);else if(csel.size<3)csel.add(n);else{$("cmsg").textContent="Máximo 3 productos.";return}c.classList.toggle("on");$("cmsg").textContent=""};box.appendChild(c)});
+ if(!box.children.length)box.textContent="Primero agrega fotos arriba.";}
+function pintaCombos(){const box=$("clist");box.innerHTML="";
+ cat.combos.forEach((c,i)=>{const d=mk("div",null,"dia");d.append(mk("div",c.items.join(" + ")+(c.precio?" · "+c.precio:"")));
+  const b=mk("button","🗑 Quitar","g");b.style.marginTop="8px";b.onclick=async()=>{cat.combos.splice(i,1);await guardaCat();pintaCombos()};d.appendChild(b);box.appendChild(d)})}
+$("cadd").onclick=async()=>{if(csel.size!==3){$("cmsg").textContent="Elige exactamente 3 productos.";return}
+ cat.combos.push({items:[...csel],precio:$("cpre").value.trim()||"Q130"});csel=new Set();$("cpre").value="";await guardaCat();pintaCChips();pintaCombos();$("cmsg").textContent="Combo guardado ✔"};
+async function tarjetaAuto(titulo,blob,textos){
+ const poster=new File([blob],"maxlim-publicacion.jpg",{type:"image/jpeg"});
+ const d=mk("div",null,"card out");d.appendChild(mk("h3","📦 "+titulo));
+ const im=document.createElement("img");im.src=URL.createObjectURL(poster);d.appendChild(im);
+ const a=mk("div",null,"acts");a.style.marginBottom="10px";
+ const g=mk("button","💾 Guardar imagen","g");
+ g.onclick=async()=>{try{await GUARDAR_ARCHIVO(poster,"maxlim-"+titulo.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".jpg");$("amsg").textContent="Imagen guardada ✔"}catch(e){$("amsg").textContent="No se pudo guardar."}};
+ a.appendChild(g);d.appendChild(a);
+ Object.entries(textos).forEach(([red,txt])=>{const t=conEnlace(String(txt),titulo,red);d.appendChild(mk("h3",red));const p=mk("pre",t);d.appendChild(p);
+  const b=mk("div",null,"acts");
+  const c1=mk("button","📋 Copiar","g");c1.onclick=async()=>{try{await navigator.clipboard.writeText(t);$("amsg").textContent="Copiado ✔"}catch(e){$("amsg").textContent="No se pudo copiar."}};
+  const c2=mk("button","📤 Compartir","g");c2.onclick=async()=>{try{if(navigator.share){const o={text:t};if(navigator.canShare&&navigator.canShare({files:[poster]}))o.files=[poster];await navigator.share(o);return}}catch(e){if(e&&e.name==="AbortError")return}
+   try{await navigator.clipboard.writeText(t);$("amsg").textContent="Aquí no se puede compartir directo. Texto copiado ✔: guarda la imagen y publícala."}catch(e){$("amsg").textContent="No se pudo compartir."}};
+  const c3=mk("button","📲 A mi WhatsApp","g");c3.onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){}let w=null;try{w=window.open("https://wa.me/50255725079?text="+encodeURIComponent(red+"\n\n"+t),"_blank")}catch(e){}$("amsg").textContent=w?"Abriendo WhatsApp…":"Texto copiado ✔. Abre WhatsApp y pégalo."};
+  b.append(c1,c2,c3);d.appendChild(b)});
+ $("ares").appendChild(d)}
+
+function jobsGuardados(){const jobs=[];
+ PL.forEach(n=>{const it=cat.prods[n];fotosDe(n).forEach((b,k,arr)=>jobs.push({combo:false,names:[n],blobs:[b],precio:(it&&it.precio)||"",tam:(it&&it.tam)||"",suf:arr.length>1?" · foto "+(k+1):""}))});
+ cat.combos.forEach(c=>{if(c.items.every(n=>cat.prods[n]&&cat.prods[n].blob))jobs.push({combo:true,names:c.items,blobs:c.items.map(n=>cat.prods[n].blob),precio:c.precio||""})});
+ return jobs}
+$("auto").onclick=()=>correJobs(jobsGuardados(),$("auto"),false);
+async function correJobs(jobs,btn,keep){
+ if(!jobs.length){$("amsg").textContent="Primero guarda al menos una foto de producto.";return}
+ if(!sel.size){$("amsg").textContent="Marca al menos una red en la pestaña Crear.";return}
+ btn.disabled=true;let okN=0;if(!keep)$("ares").innerHTML="";
+ try{const sample=await claude.use("sample");if(!sample){$("amsg").textContent="La IA no está disponible en esta vista.";return}
+  const redes=[...sel],urg=$("aurg").checked,lim=await sample.limits();
+  for(let i=0;i<jobs.length;i++){const j=jobs[i],nom=j.combo?j.names.join(" + "):"MAXLIM "+j.names[0];
+   $("amsg").textContent="Creando "+(i+1)+" de "+jobs.length+"…";
+   try{const prompt=`Eres experto en marketing digital para pequeños negocios en Guatemala. Marca: MAXLIM, productos de limpieza del hogar.
+${j.combo?"Combo de TRES productos: "+nom+". Precio del combo: "+(j.precio||"no indicado")+". No inventes descuentos ni montos."+(urg?" Es una SÚPER OFERTA POR TIEMPO LIMITADO: transmite urgencia"+plazoTxt()+"":""):"Producto: "+nom+". Precio: "+(j.precio||"no indicado")+". Presentación: "+(j.tam||"no indicada")+" (dila exactamente así: si es galón di galón, nunca la conviertas a litros; no inventes tamaños ni medidas)."}
+Pedidos por WhatsApp al +502 5572-5079 (escribe el número tal cual, sin inventar otros datos de contacto). Hay ${j.blobs.length} foto(s) del producto; úsalas.
+Crea publicaciones en español para: ${redes.join(", ")}. Adapta formato y largo a cada red (Instagram: gancho + emojis + hashtags; Facebook: más explicativo; TikTok: guion corto de 15 s con gancho; WhatsApp: mensaje corto; X: máx 270 caracteres). Incluye llamada a la acción para pedir por WhatsApp.
+Responde SOLO un JSON: {${redes.map(r=>`"${r}":"texto"`).join(",")},"titulo":"gancho llamativo de máximo 5 palabras para el afiche, sin emojis","puntos":["beneficio de máx 3 palabras","beneficio de máx 3 palabras","beneficio de máx 3 palabras"]}`;
+    const o={};if(lim.images&&!$("ahorro").checked)o.images=j.blobs.map((b,k)=>new File([b],"p"+k+".jpg",{type:"image/jpeg"}));
+    const r=await sample.json(prompt,o);
+    const tit=String(r.titulo||nom).toUpperCase(),pts=Array.isArray(r.puntos)?r.puntos.map(String):null;
+    const ofe=j.combo?(nom+(j.precio?" "+j.precio:"")):(j.names[0]+(j.tam?" "+j.tam:""));
+    const png=await afiche(j.blobs[0],tit,j.combo?"":j.precio,j.combo?"":j.tam,pts,ofe,j.blobs[1]||null,j.blobs[2]||null,j.combo&&urg,j.combo?null:"🛒 PRODUCTO MAXLIM");
+    const tx={};redes.forEach(x=>{if(r[x])tx[x]=r[x]});
+    await tarjetaAuto(nom+(j.suf||""),png,tx);okN++}
+   catch(e){$("ares").appendChild(mk("p","No se pudo crear: "+nom+". "+errTxt(e),"note"));if(/usage limit|limit reached/i.test(String(e&&e.message)))break}}
+  $("amsg").textContent=okN==jobs.length?"Listo ✔ "+jobs.length+(jobs.length==1?" publicación creada.":" publicaciones creadas."):(okN?"Se crearon "+okN+" de "+jobs.length+". Revisa los avisos de abajo.":"No se pudo crear ninguna publicación. Revisa el aviso de abajo.")
+ }catch(e){$("amsg").textContent=errTxt(e)}finally{btn.disabled=false}};
+document.getElementById("apP").onclick=aplicaPrecios;
+DBget("catalogo").then(v=>{if(v){cat=v;cat.prods=cat.prods||{};Object.keys(cat.prods).forEach(k=>{if(cat.prods[k]&&cat.prods[k].precio)cat.prods[k].precio=fmtP(cat.prods[k].precio)});cat.combos=cat.combos||[];$("rpre").value=cat.rpre||""}}).catch(()=>{});
+function azar(a,k){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,k)}
+$("rand").onclick=()=>{const disp=PLIMP.filter(n=>fotosDe(n).length);
+ $("amsg").scrollIntoView({behavior:"smooth",block:"center"});
+ if(disp.length<3){$("amsg").textContent="Necesitas fotos en al menos 3 productos (ahora tienes "+disp.length+").";return}
+ const precio=$("rpre").value.trim()||"Q130";cat.rpre=precio;guardaCat();
+ const cuantos=+$("rn").value,jobs=[],usados=new Set();
+ for(let i=0;i<cuantos;i++){let items,t=0,key;do{items=azar(disp,3);key=[...items].sort().join("|");t++}while(usados.has(key)&&t<30);usados.add(key);
+  jobs.push({combo:true,names:items,blobs:items.map(n=>azar(fotosDe(n),1)[0]),precio})}
+ correJobs(jobs,$("rand"),true)};
+function hastaTxt(){const v=$("hasta").value;if(!v)return"";const d=new Date(v+"T12:00:00");if(isNaN(d))return"";const N=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],M=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];return N[d.getDay()]+" "+d.getDate()+" de "+M[d.getMonth()]}
+function plazoTxt(){const h=hastaTxt();return h?", válida hasta el "+h+" (escribe esa fecha tal cual).":", sin inventar fechas ni plazos."}
+function conEnlace(t,nom,red){if(red==="X")return t;return t+"\n\n👉 Haz tu pedido en línea (mínimo Q100): https://maxlim.netlify.app\n📲 O por WhatsApp: https://wa.me/50255725079?text="+encodeURIComponent("Hola, quiero información de: "+String(nom).split(" · ")[0])}
+function dibujaQR(x,a,b,size,texto){if(typeof qrcode==="undefined")return 0;try{const q=qrcode(0,"L");q.addData(texto);q.make();const n=q.getModuleCount(),m=Math.floor(size/(n+2)),tot=m*(n+2);x.fillStyle="#fff";x.fillRect(a,b,tot,tot);x.fillStyle="#000";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(a+(c+1)*m,b+(r+1)*m,m,m);return tot}catch(e){return 0}}
+function mostrar(k){[1,2,3,4,5].forEach(i=>{$("v"+i).hidden=i!=k;$("t"+i).classList.toggle("on",i==k)});if(k==2){pintaProds();pintaCChips();pintaCombos()}if(k==5)pintaVSel()}
+[1,2,3,4,5].forEach(i=>$("t"+i).onclick=()=>mostrar(i));
+function botonesVideo(file,texto,msg){const a=mk("div",null,"acts");a.style.margin="10px 0";
+ const url=URL.createObjectURL(file);
+ const g=mk("button","💾 Descargar video","g");g.onclick=async()=>{let err="";
+  try{const dl=await claude.use("downloads");if(dl){await dl.save({filename:file.name,data:file});msg.textContent="Video guardado ✔ ("+Math.round(file.size/1024)+" KB) Búscalo en Descargas.";return}}catch(e){err=(e&&e.message)||String(e)}
+  try{const l=document.createElement("a");l.href=url;l.download=file.name;document.body.appendChild(l);l.click();l.remove();msg.textContent="Descarga iniciada ("+Math.round(file.size/1024)+" KB). Si no aparece, toca 📤 Compartir y elige Guardar en galería o Drive.";return}catch(e){err=err||String(e)}
+  msg.textContent="No se pudo descargar aquí. Toca 📤 Compartir y elige Guardar en galería, o mantén presionado el video. ("+err.slice(0,80)+")"};
+ const s=mk("button","📤 Compartir / guardar","g");s.onclick=async()=>{try{if(navigator.share){const o={text:texto};if(navigator.canShare&&navigator.canShare({files:[file]}))o.files=[file];await navigator.share(o);return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(texto);msg.textContent="Aquí no se puede compartir directo. Texto copiado ✔ Usa Descargar video."}catch(e){msg.textContent="No se pudo compartir."}};
+ const c=mk("button","📋 Copiar texto","g");c.onclick=async()=>{try{await navigator.clipboard.writeText(texto);msg.textContent="Copiado ✔"}catch(e){msg.textContent="No se pudo copiar."}};
+ a.append(g,s,c);return a}
+function guionVoz(tipo,imgs,ofe){const lim=s=>String(s||"").replace(/MAXLIM\s*/i,"").trim(),pr=s=>String(s||"").replace(/^Q(\d+)/,"$1 quetzales").replace(/ · /g," ");
+ let t="Descubre MAXLIM, limpieza total para tu hogar. ";
+ if(tipo=="producto"){const n=$("vprod").value,p=cat.prods[n]||{},A=arosDe(n),ar=[...new Set((vSel.size?[...vSel].map(i=>A[i]):A).filter(Boolean))];t+=n+(p.tam?", en presentación de "+p.tam.toLowerCase():"")+(p.precio?", a solo "+pr(p.precio):"")+". ";if(ar.length)t+="Disponible en aromas "+(ar.length>1?ar.slice(0,-1).join(", ")+" y "+ar[ar.length-1]:ar[0])+". "}
+ else if(tipo=="combo"){t+="Arma tu combo: "+imgs.map(i=>lim(i.name)).join(", ")+". "}
+ else{t+="Tenemos "+imgs.map(i=>lim(i.name)).join(", ")+". "+(imgs[0]&&imgs[0].precio?"Cada galón desde "+pr(imgs[0].precio)+". ":"")}
+ if(ofe&&!/^MAXLIM /.test(ofe))t+=ofe+". ";
+ return t+"Pídelo en línea en maxlim punto netlify punto app, o por WhatsApp al 5572, 5079."}
+function cajaVoz(texto){const d=mk("div",null,"card");d.style.marginTop="8px";d.append(mk("b","🎙 Locución para tu video"));const ta=document.createElement("textarea");ta.value=texto;ta.rows=5;d.appendChild(ta);
+ const a=mk("div",null,"acts"),m=mk("div","","note");
+ const b1=mk("button","🔊 Escuchar","g");b1.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ta.value);u.lang="es-MX";const v=speechSynthesis.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u);m.textContent=""}catch(e){m.textContent="Este teléfono no puede leer en voz alta aquí."}};
+ const b2=mk("button","⏹ Parar","g");b2.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}};
+ const b3=mk("button","📋 Copiar","g");b3.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);m.textContent="Copiado ✔ Pégalo en CapCut: Texto → Texto a voz."}catch(e){m.textContent="No se pudo copiar."}};
+ a.append(b1,b2,b3);d.append(a,m,mk("p","La voz no se puede grabar dentro del video desde esta app. Copia la locución, ábrela en CapCut (Texto → Texto a voz) o léela tú mismo con la grabadora del teléfono, y súbela sobre el video.","note"));return d}
+function botonesImg(file,texto,msg){const a=mk("div",null,"acts");a.style.margin="10px 0";
+ const g=mk("button","💾 Guardar imagen","g");g.onclick=async()=>{try{await GUARDAR_ARCHIVO(file,file.name);msg.textContent="Imagen guardada ✔"}catch(e){msg.textContent="No se pudo guardar."}};
+ const s=mk("button","📤 Compartir","g");s.onclick=async()=>{try{if(navigator.share){const o={text:texto};if(navigator.canShare&&navigator.canShare({files:[file]}))o.files=[file];await navigator.share(o);return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await GUARDAR_ARCHIVO(file,file.name);msg.textContent="Aquí no se puede compartir directo. Imagen guardada ✔: envíala desde tu galería."}catch(e){msg.textContent="No se pudo compartir."}};
+ const c=mk("button","📋 Copiar texto","g");c.onclick=async()=>{try{await navigator.clipboard.writeText(texto);msg.textContent="Copiado ✔"}catch(e){msg.textContent="No se pudo copiar."}};
+ a.append(g,s,c);return a}
+// Semana lista
+function jobsSemana(){const disp=PL.filter(n=>fotosDe(n).length),dias=diasSemana(),jobs=[];if(!disp.length)return jobs;
+ const precio=$("rpre").value.trim()||"Q130",orden=azar(disp,disp.length);let k=0;
+ for(let i=0;i<7;i++){const dl=PLIMP.filter(n=>fotosDe(n).length);if(dl.length>=3&&(i==2||i==5)){const it=azar(dl,3);jobs.push({combo:true,names:it,blobs:it.map(n=>azar(fotosDe(n),1)[0]),precio,suf:" · "+dias[i]})}
+  else{const n=orden[k++%orden.length],p=cat.prods[n]||{};jobs.push({combo:false,names:[n],blobs:[azar(fotosDe(n),1)[0]],precio:p.precio||"",tam:p.tam||"",suf:" · "+dias[i]})}}
+ return jobs}
+$("sem").onclick=()=>{$("amsg").scrollIntoView({behavior:"smooth",block:"center"});correJobs(jobsSemana(),$("sem"),false)};
+// Respuestas a clientes
+try{$("datos").value=localStorage.getItem("maxlim-datos")||""}catch(e){}
+$("datos").onchange=()=>{try{localStorage.setItem("maxlim-datos",$("datos").value)}catch(e){}};
+$("resp").onclick=async()=>{const msg=$("cmsgin").value.trim(),b=$("resp");if(!msg){$("rmsg2").textContent="Pega primero el mensaje del cliente.";return}
+ b.disabled=true;$("rmsg2").textContent="Escribiendo respuestas…";$("rres").innerHTML="";
+ try{const sample=await claude.use("sample");if(!sample){$("rmsg2").textContent="La IA no está disponible en esta vista.";return}
+  const lista=PL.map(n=>{const p=cat.prods[n]||{};return "- "+n+": "+(p.precio?"precio "+p.precio:"precio no guardado")+(p.tam?", presentación "+p.tam:"")}).join("\n")+(cat.combos.length?"\nCombos:\n"+cat.combos.map(c=>"- "+c.items.join(" + ")+(c.precio?" por "+c.precio:"")).join("\n"):"");
+  const prompt=`Eres el vendedor amable de MAXLIM, productos de limpieza del hogar en Guatemala. Responde por WhatsApp al mensaje de un cliente.
+Productos y precios (usa SOLO estos datos): 
+${lista}
+Datos del negocio: ${$("datos").value||"no indicados"}.
+Mensaje del cliente: "${msg}"
+Reglas: no inventes precios, envíos, horarios, promociones ni formas de pago que no estén arriba; si falta un dato, dile que lo confirmas o pregúntale lo que necesites (zona, cantidad). Tono cercano y breve, con emojis moderados, e invita a cerrar el pedido. Contacto +502 5572-5079.
+Responde SOLO un JSON: {"corta":"respuesta de 1-2 líneas","amable":"respuesta cálida de 3-4 líneas","cierre":"respuesta que cierra la venta pidiendo dirección y cantidad"}`;
+  const r=await sample.json(prompt);
+  [["Corta","corta"],["Amable","amable"],["Para cerrar la venta","cierre"]].forEach(([tt,k])=>{if(!r[k])return;const t=String(r[k]),d=mk("div",null,"card out");d.appendChild(mk("h3","💬 "+tt));d.appendChild(mk("pre",t));
+   const a=mk("div",null,"acts"),c1=mk("button","📋 Copiar","g");c1.onclick=async()=>{try{await navigator.clipboard.writeText(t);$("rmsg2").textContent="Copiado ✔"}catch(e){$("rmsg2").textContent="No se pudo copiar."}};
+   const c2=mk("button","📲 Abrir en WhatsApp","g");c2.onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){}let w=null;try{w=window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}catch(e){}$("rmsg2").textContent=w?"Abriendo WhatsApp… elige el chat del cliente.":"Texto copiado ✔. Abre el chat del cliente y pégalo."};
+   a.append(c1,c2);d.appendChild(a);$("rres").appendChild(d)});
+  $("rmsg2").textContent=""}catch(e){$("rmsg2").textContent=errTxt(e)}finally{b.disabled=false}};
+// Catálogo
+const CORTO={"Detergente líquido":"Detergente","Suavizante de ropa":"Suavizante","Jabón de manos":"Jabón de manos","Desinfectante":"Desinfectante","Lavavajillas":"Lavavajillas"};
+function lineas(x,t,maxW){const o=[];let c="";String(t).split(" ").forEach(p=>{const u=c?c+" "+p:p;if(x.measureText(u).width>maxW&&c){o.push(c);c=p}else c=u});if(c)o.push(c);return o}
+const AROMAS={"Detergente líquido":["Xetulul","Aroma a bebé","Floral"],"Desinfectante":["Cherry","Chicle","Manzana verde","Tigo","Limón","Manzana canela","Xetulul"],"Jabón de manos":["Sandía"],"Suavizante de ropa":["Aroma a bebé","Floral"]};
+function itemsCat(){const o=[];PL.forEach(n=>{const p=cat.prods[n]||{},fs=fotosDe(n);if(fs.length)fs.forEach((f,i)=>o.push({n,p,f,a:arosDe(n)[i]||""}));else if(p.precio)o.push({n,p,f:null,a:""})});return o}
+async function catalogoPags(){const W=1080,H=1400,F="system-ui,sans-serif",NV="#0b2a5b",PK="#e6195f";
+ const cmb=cat.combos.filter(c=>c.items.length==3),cells=itemsCat();if(cmb.length||cells.length%8!==0)cells.push({combo:true});
+ const per=8,np=Math.ceil(cells.length/per),out=[];
+ for(let pg=0;pg<np;pg++){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#d9f3ff");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.textAlign="center";x.fillStyle=NV;x.font=`900 84px ${F}`;x.fillText("CATÁLOGO MAXLIM",W/2,105);x.fillStyle=PK;x.font=`800 34px ${F}`;x.fillText("Limpieza total para tu hogar"+(np>1?" · "+(pg+1)+"/"+np:""),W/2,158);
+  const part=cells.slice(pg*per,pg*per+per);
+  for(let i=0;i<part.length;i++){const cx=50+(i%2)*500,cy=195+Math.floor(i/2)*242,w=480,h=228,it=part[i];
+   x.save();x.shadowColor="rgba(11,42,91,.25)";x.shadowBlur=20;x.shadowOffsetY=8;x.fillStyle=it.combo?PK:"#fff";rr(x,cx,cy,w,h,30);x.fill();x.restore();
+   if(it.combo){x.fillStyle="#fff";x.textAlign="center";x.font=`900 36px ${F}`;x.fillText("🎁 COMBOS",cx+w/2,cy+52);x.font=`700 22px ${F}`;
+    const ls=cmb.length?cmb.slice(0,2).flatMap(k=>{const t=lineas(x,k.items.map(n=>CORTO[n]||n).join(" + ")+(k.precio?" · "+k.precio:""),w-50);return t.concat([""])}):["Pregunta por nuestros","combos con descuento"];
+    ls.slice(0,5).forEach((t,k)=>x.fillText(t,cx+w/2,cy+90+k*26));continue}
+   if(it.f){const im=await loadImg(it.f);x.save();rr(x,cx+12,cy+12,170,204,22);x.clip();const r=Math.max(170/im.width,204/im.height);x.drawImage(im,cx+12+(170-im.width*r)/2,cy+12+(204-im.height*r)/2,im.width*r,im.height*r);x.restore()}
+   else{x.font=`70px ${F}`;x.textAlign="center";x.fillStyle="#000";x.fillText("📦",cx+97,cy+130)}
+   x.textAlign="left";x.fillStyle=NV;const tx=cx+198,tw=262;
+   {const ct=CORTO[it.n]||it.n;let cf=24;do{x.font=`700 ${cf}px ${F}`;cf-=1}while(x.measureText(ct).width>tw&&cf>15);x.fillText(ct,tx,cy+40)}
+   if(it.a){x.font=`800 30px ${F}`;lineas(x,it.a,tw).slice(0,2).forEach((t,k)=>x.fillText(t,tx,cy+86+k*32))}
+   if(it.p.precio){x.fillStyle=PK;let fs=58;do{x.font=`900 ${fs}px ${F}`;fs-=3}while(x.measureText(it.p.precio).width>tw&&fs>26);x.fillText(it.p.precio,tx,cy+170)}
+   if(it.p.tam){x.fillStyle="#4a5a80";x.font=`700 22px ${F}`;x.fillText(it.p.tam,tx,cy+206)}}
+  x.save();x.shadowColor="rgba(0,0,0,.3)";x.shadowBlur=16;x.fillStyle="#25d366";rr(x,50,1215,980,135,67);x.fill();x.restore();
+  const qs=dibujaQR(x,876,1228,108,"https://maxlim.netlify.app"),fx=qs?463:W/2;
+  x.fillStyle="#fff";x.textAlign="center";x.font=`800 28px ${F}`;x.fillText("PIDE EN LÍNEA · WHATSAPP 5572-5079",fx,1272);x.font=`900 58px ${F}`;x.fillText("maxlim.netlify.app",fx,1325);
+  out.push(await new Promise(ok=>c.toBlob(bl=>ok(bl),"image/jpeg",.9)))}
+ return out}
+async function pdfDeJpegs(blobs,w,h,r,url){const enc=new TextEncoder(),W=595,H=Math.round(W*h/w*100)/100,sc=W/w,parts=[],offs=[],N=blobs.length;let len=0;
+ const add=u=>{parts.push(u);len+=u.length},addS=s=>add(enc.encode(s)),obj=(n,b)=>{offs[n]=len;addS(n+" 0 obj\n"+b+"\nendobj\n")},f=n=>(Math.round(n*100)/100);
+ addS("%PDF-1.4\n");const kids=[];for(let i=0;i<N;i++)kids.push((3+i*4)+" 0 R");
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+N+" >>");
+ for(let i=0;i<N;i++){const jpg=new Uint8Array(await blobs[i].arrayBuffer()),pg=3+i*4,ct=pg+1,im=pg+2,an=pg+3;
+  obj(pg,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im0 "+im+" 0 R >> >> /Contents "+ct+" 0 R /Annots ["+an+" 0 R] >>");
+  const cs="q "+W+" 0 0 "+H+" 0 0 cm /Im0 Do Q";obj(ct,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+  offs[im]=len;addS(im+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+w+" /Height "+h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n");add(jpg);addS("\nendstream\nendobj\n");
+  obj(an,"<< /Type /Annot /Subtype /Link /Rect ["+f(r[0]*sc)+" "+f((h-r[3])*sc)+" "+f(r[2]*sc)+" "+f((h-r[1])*sc)+"] /Border [0 0 0] /A << /S /URI /URI ("+url+") >> >>")}
+ const tot=3+N*4,xo=len;let x="xref\n0 "+tot+"\n0000000000 65535 f \n";for(let i=1;i<tot;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+ addS(x+"trailer\n<< /Size "+tot+" /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF");
+ return new Blob(parts,{type:"application/pdf"})}
+
+$("catb").onclick=async()=>{const b=$("catb");b.disabled=true;$("catmsg").textContent="Creando catálogo…";$("catres").innerHTML="";
+ try{if(!PL.some(n=>fotosDe(n).length||(cat.prods[n]&&cat.prods[n].precio))){$("catmsg").textContent="Primero guarda fotos o precios en la pestaña Productos.";return}
+  const blobs=await catalogoPags(),fs=blobs.map((bl,i)=>new File([bl],"maxlim-catalogo-"+(i+1)+".jpg",{type:"image/jpeg"}));
+  const txt="📋 CATÁLOGO MAXLIM\n"+PL.filter(n=>cat.prods[n]&&(cat.prods[n].precio||fotosDe(n).length)).map(n=>{const p=cat.prods[n],ar=arosDe(n).filter(Boolean);return "• "+n+(p.tam?" ("+p.tam+")":"")+(p.precio?": "+p.precio:"")+(ar.length?"\n   Aromas: "+ar.join(", "):"")}).join("\n")+(cat.combos.length?"\n\n🎁 COMBOS\n"+cat.combos.map(k=>"• "+k.items.join(" + ")+(k.precio?": "+k.precio:"")).join("\n"):"")+"\n\n👉 Haz tu pedido en línea (mínimo Q100): https://maxlim.netlify.app\n📲 WhatsApp: +502 5572-5079\nhttps://wa.me/50255725079";
+  const d=mk("div",null,"card out"),pb=await pdfDeJpegs(blobs,1080,1400,[50,1215,1030,1350],"https://maxlim.netlify.app"),pf=new File([pb],"maxlim-catalogo.pdf",{type:"application/pdf"}),a2=mk("div",null,"acts");a2.style.marginTop="10px";
+  const gp=mk("button","📄 Descargar PDF"),sp=mk("button","📤 Compartir PDF","g");
+  gp.onclick=async()=>{try{await GUARDAR_ARCHIVO(pf,"maxlim-catalogo.pdf");$("catmsg").textContent="PDF guardado ✔"}catch(e){$("catmsg").textContent="No se pudo guardar el PDF."}};
+  sp.onclick=async()=>{try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[pf]})){await navigator.share({files:[pf],text:"Catálogo MAXLIM"});return}}catch(e){if(e&&e.name==="AbortError")return}$("catmsg").textContent="Aquí no se puede compartir directo. Toca Descargar PDF y envíalo por WhatsApp."};
+  a2.append(gp,sp);d.append(a2);
+  fs.forEach(f=>{const im=document.createElement("img");im.src=URL.createObjectURL(f);im.style.cssText="width:100%;margin-top:10px;border-radius:10px";d.append(im)});
+  let acts;if(fs.length==1)acts=botonesImg(fs[0],txt,$("catmsg"));else{acts=mk("div",null,"acts");acts.style.margin="10px 0";fs.forEach((f,i)=>{const g=mk("button","💾 Imagen "+(i+1),"g");g.onclick=async()=>{try{await GUARDAR_ARCHIVO(f,f.name);$("catmsg").textContent="Imagen "+(i+1)+" guardada ✔"}catch(e){$("catmsg").textContent="No se pudo guardar."}};acts.append(g)});const cb=mk("button","📋 Copiar texto","g");cb.onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("catmsg").textContent="Copiado ✔"}catch(e){$("catmsg").textContent="No se pudo copiar."}};acts.append(cb)}
+  d.append(acts);$("catres").appendChild(d);$("catmsg").textContent=""
+ }catch(e){$("catmsg").textContent=errTxt(e)}finally{b.disabled=false}};
+
+function pintaVSel(){const s=$("vprod"),cur=s.value;s.innerHTML="";PL.filter(n=>fotosDe(n).length).forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n+" ("+fotosDe(n).length+" foto"+(fotosDe(n).length>1?"s":"")+")";s.appendChild(o)});if(cur)s.value=cur;if(!s.options.length){const o=document.createElement("option");o.textContent="Primero guarda fotos en Productos";s.appendChild(o)}pintaVFotos()}
+$("vtipo").onchange=()=>{$("vprodbox").hidden=$("vtipo").value!="producto"};
+let vSel=new Set();
+function pintaVFotos(){const box=$("vfotos"),n=$("vprod").value;box.innerHTML="";vSel=new Set();if(!n)return;const fs=fotosDe(n),ar=arosDe(n);
+ fs.forEach((f,i)=>{const d=document.createElement("div");d.style.cssText="border:2px solid #d5d9e6;border-radius:12px;padding:4px;text-align:center;cursor:pointer;background:#fff";
+  const im=document.createElement("img");im.src=URL.createObjectURL(f);im.style.cssText="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px";
+  const t=document.createElement("div");t.textContent=ar[i]||"Foto "+(i+1);t.style.cssText="font-size:12px;margin-top:2px;word-break:break-word";d.append(im,t);
+  d.onclick=()=>{if(vSel.has(i)){vSel.delete(i)}else{if(vSel.size>=5){$("vidmsg").textContent="Máximo 5 fotos en un video.";return}vSel.add(i)}$("vidmsg").textContent="";d.style.borderColor=vSel.has(i)?"#5b3df5":"#d5d9e6";d.style.background=vSel.has(i)?"#eef0ff":"#fff"};box.appendChild(d)})}
+$("vprod").addEventListener("change",pintaVFotos);
+function hazMusica(total){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;const ctx=new AC(),dest=ctx.createMediaStreamDestination(),master=ctx.createGain();master.gain.value=.55;master.connect(dest);
+ const bpm=118,beat=60/bpm,hz=n=>440*Math.pow(2,(n-69)/12);
+ const nb=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const prog=[[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]];
+ function osc(type,f,t,d,v,dst){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dst||master);o.start(t);o.stop(t+d+.05)}
+ function kick(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.25)}
+ function hat(t,v){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nb;f.type="highpass";f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.06);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.08)}
+ return {start(){ctx.resume&&ctx.resume();const t0=ctx.currentTime+.05,bars=Math.ceil(total/(beat*4))+1;
+  for(let b=0;b<bars;b++){const ch=prog[b%4];for(let k=0;k<4;k++){const t=t0+(b*4+k)*beat;kick(t);hat(t+beat/2,.25);if(k%2==1)hat(t,.12);osc("sine",hz(ch[0]-24),t,beat*.9,.5);
+    [0,1,2,3].forEach(j=>osc("triangle",hz(ch[(j+k)%4]+12),t+j*beat/4,beat/4*.9,.14));}
+   ch.slice(0,3).forEach(n=>osc("triangle",hz(n),t0+b*4*beat,4*beat*.95,.09))}
+  master.gain.setValueAtTime(.55,t0+total-1);master.gain.linearRampToValueAtTime(0,t0+total)},
+  track:dest.stream.getAudioTracks(),close(){try{ctx.close()}catch(e){}}}}
+function remuxMP4(buf){
+ const u8=new Uint8Array(buf),dv=new DataView(buf),T=(o)=>String.fromCharCode(u8[o],u8[o+1],u8[o+2],u8[o+3]);
+ function kids(s,e){const r=[];while(s+8<=e){let z=dv.getUint32(s),h=8;if(z==1){z=Number(dv.getBigUint64(s+8));h=16}else if(z==0)z=e-s;if(z<h||s+z>e)throw new Error("caja rota");r.push({t:T(s+4),s,e:s+z,b:s+h});s+=z}return r}
+ const top=kids(0,u8.length),ftyp=top.find(b=>b.t=="ftyp"),moov=top.find(b=>b.t=="moov");
+ if(!moov||!top.some(b=>b.t=="moof"))return null;
+ const f=(a,t)=>a.find(b=>b.t==t),ch=b=>kids(b.b,b.e);
+ const mvex=f(ch(moov),"mvex");if(!mvex)return null;
+ const trex={};ch(mvex).filter(b=>b.t=="trex").forEach(b=>{trex[dv.getUint32(b.b+4)]={dur:dv.getUint32(b.b+12),size:dv.getUint32(b.b+16),fl:dv.getUint32(b.b+20)}});
+ const mvhd=f(ch(moov),"mvhd"),mvV=u8[mvhd.b],mvTS=dv.getUint32(mvhd.b+(mvV?20:12));
+ const tracks={};
+ ch(moov).filter(b=>b.t=="trak").forEach(tr=>{const k=ch(tr),tkhd=f(k,"tkhd"),mdia=f(k,"mdia"),mk=ch(mdia),mdhd=f(mk,"mdhd"),hdlr=f(mk,"hdlr"),minf=f(mk,"minf"),mi=ch(minf),stbl=f(mi,"stbl"),stsd=f(ch(stbl),"stsd");
+  const id=dv.getUint32(tkhd.b+(u8[tkhd.b]?20:12)),ts=dv.getUint32(mdhd.b+(u8[mdhd.b]?20:12));
+  tracks[id]={id,ts,tkhd,mdhd,hdlr,mi,stsd,smp:[],video:T(hdlr.b+8)=="vide"}});
+ const data=[];// sample data slices in file order
+ for(const mf of top.filter(b=>b.t=="moof")){
+  for(const tf of ch(mf).filter(b=>b.t=="traf")){
+   const k=ch(tf),th=f(k,"tfhd"),fl=dv.getUint32(th.b)&0xffffff,id=dv.getUint32(th.b+4),tr=tracks[id],dx=trex[id];let p=th.b+8,base=mf.s;
+   if(fl&1){base=Number(dv.getBigUint64(p));p+=8}if(fl&2)p+=4;
+   let dd=dx.dur,ds=dx.size,df=dx.fl;if(fl&8){dd=dv.getUint32(p);p+=4}if(fl&16){ds=dv.getUint32(p);p+=4}if(fl&32){df=dv.getUint32(p);p+=4}
+   let next=null;
+   for(const tn of k.filter(b=>b.t=="trun")){const tfl=dv.getUint32(tn.b)&0xffffff,n=dv.getUint32(tn.b+4);let q=tn.b+8,off=null,ff=null;
+    if(tfl&1){off=dv.getInt32(q);q+=4}if(tfl&4){ff=dv.getUint32(q);q+=4}
+    let pos=off==null?next:base+off;
+    for(let i=0;i<n;i++){let d=dd,s=ds,sf=df,c=0;if(tfl&0x100){d=dv.getUint32(q);q+=4}if(tfl&0x200){s=dv.getUint32(q);q+=4}if(tfl&0x400){sf=dv.getUint32(q);q+=4}else if(i==0&&ff!=null)sf=ff;if(tfl&0x800){c=dv.getUint32(q);q+=4}
+     tr.smp.push({d,s,c,sync:!(sf&0x10000),src:pos});data.push({id,src:pos,s});pos+=s}
+    next=pos}
+  }}
+ const ids=Object.keys(tracks).map(Number);if(!ids.length||ids.some(i=>!tracks[i].smp.length))return null;
+ const W=(n,s)=>{const a=new Uint8Array(4);new DataView(a.buffer).setUint32(0,n);return a},
+  cat=(...a)=>{a=a.filter(Boolean);const n=a.reduce((s,x)=>s+x.length,0),r=new Uint8Array(n);let o=0;a.forEach(x=>{r.set(x,o);o+=x.length});return r},
+  box=(t,...c)=>{const b=cat(...c),r=new Uint8Array(8+b.length);new DataView(r.buffer).setUint32(0,r.length);for(let i=0;i<4;i++)r[4+i]=t.charCodeAt(i);r.set(b,8);return r},
+  u32=(...v)=>{const a=new Uint8Array(4*v.length),d=new DataView(a.buffer);v.forEach((x,i)=>d.setUint32(i*4,x>>>0));return a},
+  raw=b=>u8.slice(b.s,b.e);
+ // mdat layout: file order
+ let moovSize=0,out;
+ function build(mdatStart){
+  const co={};ids.forEach(i=>co[i]=[]);let pos=mdatStart+8;data.forEach(x=>{co[x.id].push(pos);pos+=x.s});
+  let maxDur=0;
+  const traks=ids.map(id=>{const t=tracks[id],S=t.smp,dur=S.reduce((s,x)=>s+x.d,0),mdur=Math.round(dur/t.ts*mvTS);maxDur=Math.max(maxDur,mdur);
+   // stts
+   const stts=[];S.forEach(x=>{const l=stts[stts.length-1];if(l&&l[1]==x.d)l[0]++;else stts.push([1,x.d])});
+   const hasC=S.some(x=>x.c);const ctts=[];if(hasC)S.forEach(x=>{const l=ctts[ctts.length-1];if(l&&l[1]==x.c)l[0]++;else ctts.push([1,x.c])});
+   const allSync=S.every(x=>x.sync),sync=[];S.forEach((x,i)=>{if(x.sync)sync.push(i+1)});
+   const stbl=box("stbl",raw(t.stsd),
+    box("stts",u32(0,stts.length,...stts.flat())),
+    hasC?box("ctts",u32(0,ctts.length,...ctts.flat())):null,
+    allSync?null:box("stss",u32(0,sync.length,...sync)),
+    box("stsc",u32(0,1,1,1,1)),
+    box("stsz",u32(0,0,S.length,...S.map(x=>x.s))),
+    box("stco",u32(0,co[id].length,...co[id])));
+   const mi=t.mi.filter(b=>b.t!="stbl").map(raw);
+   const mdhd=raw(t.mdhd),tk=raw(t.tkhd),mv=u8[t.mdhd.b];
+   // patch durations
+   const mdD=new DataView(mdhd.buffer);if(mv){mdD.setBigUint64(32,BigInt(dur))}else mdD.setUint32(24,dur);
+   const tkD=new DataView(tk.buffer);if(tk[8]){tkD.setBigUint64(36,BigInt(mdur))}else tkD.setUint32(28,mdur);
+   tk[11]=tk[11]|3;
+   return box("trak",tk,box("mdia",mdhd,raw(t.hdlr),box("minf",...mi,stbl)))});
+  const mh=raw(mvhd),md=new DataView(mh.buffer);if(mvV)md.setBigUint64(32,BigInt(maxDur));else md.setUint32(24,maxDur);
+  return box("moov",mh,...traks)}
+ const ft=raw(ftyp);
+ moovSize=build(0).length;
+ const mdatStart=ft.length+moovSize,mo=build(mdatStart);
+ const total=data.reduce((s,x)=>s+x.s,0),mdatHdr=new Uint8Array(8);new DataView(mdatHdr.buffer).setUint32(0,total+8);mdatHdr.set([109,100,97,116],4);
+ out=new Uint8Array(ft.length+mo.length+8+total);out.set(ft,0);out.set(mo,ft.length);out.set(mdatHdr,ft.length+mo.length);
+ let w=ft.length+mo.length+8;for(const x of data){out.set(u8.subarray(x.src,x.src+x.s),w);w+=x.s}
+ return out}
+
+async function hazVideo(imgs,tit,ofe,urg){
+ const W=720,H=1280,F="system-ui,sans-serif",NV="#0b2a5b",PK="#e6195f",c=document.createElement("canvas");c.width=540;c.height=960;const x=c.getContext("2d");x.scale(.75,.75);
+ const D={ini:1.8,foto:2.4,fin:3.2},obj=+($("vdur")||{value:0}).value;if(obj)D.foto=Math.max(2.4,(obj-D.ini-D.fin)/imgs.length);const total=D.ini+imgs.length*D.foto+D.fin;
+ const ims=[];for(const it of imgs)ims.push(await loadImg(it.f));
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#ffffff");bg.addColorStop(1,"#d9f3ff");
+ const hasta=hastaTxt(),urgT=hasta?"⏰ ¡SÚPER OFERTA HASTA EL "+hasta.toUpperCase()+"!":"⏰ ¡SÚPER OFERTA POR TIEMPO LIMITADO!";
+ function frame(t){x.globalAlpha=1;x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(120,200,240,.18)";[[640,200,150],[80,1000,120],[650,820,70]].forEach(b=>{x.beginPath();x.arc(b[0],b[1],b[2],0,7);x.fill()});
+  x.textAlign="center";x.lineJoin="round";
+  if(t<D.ini){x.globalAlpha=Math.min(1,t/.5);x.fillStyle=NV;x.font=`900 112px ${F}`;x.fillText("MAXLIM",W/2,520);x.fillStyle=PK;x.font=`800 54px ${F}`;lineas(x,tit,600).slice(0,3).forEach((l,i)=>x.fillText(l,W/2,610+i*66));x.globalAlpha=1;return}
+  const tf=t-D.ini;
+  if(tf<imgs.length*D.foto){const i=Math.floor(tf/D.foto),lu=tf-i*D.foto,u=lu/D.foto,it=imgs[i],m=ims[i];
+   x.globalAlpha=Math.min(1,lu/.25);
+   x.fillStyle="#0a5bd7";x.font=`900 34px ${F}`;x.fillText("MAXLIM · LIMPIEZA TOTAL",W/2,80);
+   const bx=50,by=120,bw=620,bh=800;x.save();x.shadowColor="rgba(11,42,91,.3)";x.shadowBlur=30;x.shadowOffsetY=12;x.fillStyle="#fff";rr(x,bx-8,by-8,bw+16,bh+16,40);x.fill();x.restore();
+   x.save();rr(x,bx,by,bw,bh,32);x.clip();const r=Math.max(bw/m.width,bh/m.height)*(1+.1*u);x.drawImage(m,bx+(bw-m.width*r)/2,by+(bh-m.height*r)/2,m.width*r,m.height*r);x.restore();
+   x.fillStyle=NV;x.font=`900 46px ${F}`;lineas(x,it.name,640).slice(0,2).forEach((l,k)=>x.fillText(l,W/2,995+k*52));
+   if(it.precio){x.fillStyle=PK;rr(x,W/2-150,1085,300,90,45);x.fill();x.fillStyle="#fff";let fs=62;do{x.font=`900 ${fs}px ${F}`;fs-=3}while(x.measureText(it.precio).width>260&&fs>26);x.fillText(it.precio,W/2,1150)}
+   else if(it.tam){x.fillStyle="#4a5a80";x.font=`800 34px ${F}`;x.fillText(it.tam,W/2,1130)}
+   imgs.forEach((_,k)=>{x.fillStyle=k==i?PK:"rgba(11,42,91,.25)";x.beginPath();x.arc(W/2+(k-(imgs.length-1)/2)*34,1230,k==i?10:7,0,7);x.fill()});
+   x.globalAlpha=1;return}
+  const lu=tf-imgs.length*D.foto;x.globalAlpha=Math.min(1,lu/.4);
+  x.fillStyle=NV;x.font=`900 84px ${F}`;x.fillText("¡PÍDELO YA!",W/2,190);
+  let y=250;if(urg){x.fillStyle="#ffd400";rr(x,30,y,660,100,50);x.fill();x.fillStyle="#d1001f";let fs=40,tt=urgT;do{x.font=`900 ${fs}px ${F}`;fs-=2}while(x.measureText(tt).width>620&&fs>20);x.fillText(tt,W/2,y+66);y+=130}
+  const ol=(x.font=`900 52px ${F}`,lineas(x,(ofe||"Arma tu combo MAXLIM").toUpperCase(),580).slice(0,5)),bh2=70+ol.length*62;
+  x.fillStyle=PK;rr(x,40,y,640,bh2,34);x.fill();x.fillStyle="#fff";x.font=`900 52px ${F}`;ol.forEach((l,k)=>x.fillText(l,W/2,y+82+k*62));y+=bh2+40;
+  x.fillStyle="#25d366";rr(x,40,y,640,typeof qrcode==="undefined"?200:Math.min(380,H-y-50),50);x.fill();x.fillStyle="#fff";x.font=`800 34px ${F}`;x.fillText("📲 PIDE EN LÍNEA",W/2,y+70);x.font=`900 52px ${F}`;x.fillText("maxlim.netlify.app",W/2,y+150);
+  dibujaQR(x,W/2-92,y+180,170,"https://maxlim.netlify.app");x.globalAlpha=1}
+ if(typeof MediaRecorder==="undefined"||!c.captureStream)throw new Error("Este navegador no puede crear videos.");
+ let aud=null;try{if($("vmus").checked)aud=hazMusica(total)}catch(e){aud=null}
+ const mimes=aud?["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]:["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"],mime=mimes.find(m=>MediaRecorder.isTypeSupported(m))||"";
+ const vs=c.captureStream(30);if(aud)aud.track.forEach(t=>vs.addTrack(t));const rec=new MediaRecorder(vs,mime?{mimeType:mime,videoBitsPerSecond:1200000,audioBitsPerSecond:96000}:{}),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const fin=new Promise(ok=>rec.onstop=ok);frame(0);rec.start(200);if(aud)aud.start();const t0=performance.now();
+ let nf=0,tw=0;await new Promise(res=>{const loop=()=>{const t=(performance.now()-t0)/1000;if(t>=total){frame(total-.01);res();return}frame(t);nf++;requestAnimationFrame(loop)};loop()});tw=(performance.now()-t0)/1000;
+ await new Promise(r=>setTimeout(r,250));rec.stop();await fin;if(aud)aud.close();
+ const tipo=(mime||rec.mimeType||"video/webm").split(";")[0];let fb=new Blob(chunks,{type:tipo}),unido=false;if(tipo.includes("mp4")){try{const o=remuxMP4(await fb.arrayBuffer());if(o&&o.length>1000){fb=new Blob([o],{type:"video/mp4"});unido=true}}catch(e){unido=false}}
+ return {blob:fb,ext:tipo.includes("mp4")?"mp4":"webm",seg:Math.round(total),diag:{unido:unido,mime:rec.mimeType||mime,musica:!!aud,esperado:total.toFixed(1),grabado:tw.toFixed(1),cuadros:nf,fps:(nf/Math.max(tw,.1)).toFixed(1),trozos:chunks.length,kb:Math.round(chunks.reduce((s,c)=>s+c.size,0)/1024)}}}
+$("vgo").onclick=async()=>{const b=$("vgo"),tipo=$("vtipo").value,msg=$("vidmsg");b.disabled=true;$("vres").innerHTML="";
+ try{const imgs=[];let ofe=$("vofe").value.trim();if(/^\d+(\.\d+)?$/.test(ofe))ofe="Q"+ofe;
+  if(tipo=="producto"){const n=$("vprod").value,p=cat.prods[n]||{},fs=fotosDe(n),ar=arosDe(n),ix=vSel.size?[...vSel].sort((a,b)=>a-b):fs.map((_,i)=>i).slice(0,5);ix.forEach(i=>imgs.push({f:fs[i],name:"MAXLIM "+n+(ar[i]?" · "+ar[i]:""),precio:p.precio||"",tam:p.tam||""}));if(!ofe)ofe="MAXLIM "+n+(ix.length==1&&ar[ix[0]]?" "+ar[ix[0]]:"")+(p.tam?" "+p.tam:"")+(p.precio?" · "+p.precio:"")}
+  else if(tipo=="combo"){const disp=PLIMP.filter(n=>fotosDe(n).length);if(disp.length>=3){const it=azar(disp,3);it.forEach(n=>imgs.push({f:azar(fotosDe(n),1)[0],name:"MAXLIM "+n,precio:"",tam:(cat.prods[n]||{}).tam||""}));if(!ofe)ofe=it.join(" + ")+($("rpre").value.trim()?" · "+$("rpre").value.trim():"")}}
+  else{PLIMP.filter(n=>fotosDe(n).length).slice(0,5).forEach(n=>{const p=cat.prods[n]||{};imgs.push({f:fotosDe(n)[0],name:"MAXLIM "+n,precio:p.precio||"",tam:p.tam||""})});if(!ofe)ofe="Pregunta por nuestros combos"}
+  if(!imgs.length||(tipo=="combo"&&imgs.length<3)){msg.textContent=tipo=="combo"?"Para el combo necesitas fotos en al menos 3 productos.":"Primero guarda fotos en la pestaña Productos.";return}
+  msg.textContent="Creando el video… dura unos "+Math.round(+$("vdur").value?Math.max(+$("vdur").value,1.8+imgs.length*2.4+3.2):1.8+imgs.length*2.4+3.2)+" segundos, no cambies de pantalla.";
+  const r=await hazVideo(imgs,$("vfrase").value.trim()||"Limpieza total para tu hogar",ofe,$("vurg").checked);
+  if(!r.blob.size)throw new Error("El video salió vacío.");
+  const f=new File([r.blob],"maxlim-video."+r.ext,{type:r.blob.type}),d=mk("div",null,"card out"),v=document.createElement("video");v.src=URL.createObjectURL(f);v.controls=true;v.playsInline=true;v.style.cssText="width:100%;max-height:70vh;border-radius:10px;background:#000";
+  const txt="🎬 "+ofe+"\n\n👉 Pide en línea: https://maxlim.netlify.app\n📲 WhatsApp: +502 5572-5079\nhttps://wa.me/50255725079";
+  d.append(mk("h3","🎬 Tu video ("+r.seg+" s · "+r.ext.toUpperCase()+")"),v,botonesVideo(f,txt,msg),cajaVoz(guionVoz(tipo,imgs,ofe)));
+  if(r.ext!="mp4")d.appendChild(mk("p","Este teléfono lo crea en formato WEBM. Si TikTok no lo acepta, ábrelo con CapCut o súbelo a Reels/estados.","note"));
+  const dg=mk("p","","note");dg.style.cssText="font-size:12px;word-break:break-all";const D=r.diag;const base="🔍 Diagnóstico: "+(D.unido?"MP4 unido ✔ · ":"MP4 sin unir · ")+D.mime+" · música "+(D.musica?"sí":"no")+" · esperado "+D.esperado+" s · grabado "+D.grabado+" s · "+D.cuadros+" cuadros ("+D.fps+"/s) · "+D.trozos+" trozos · "+D.kb+" KB";dg.textContent=base;
+  v.addEventListener("loadedmetadata",()=>{dg.textContent=base+" · duración del archivo: "+(isFinite(v.duration)?v.duration.toFixed(1)+" s":"no se puede leer")});d.appendChild(dg);
+  $("vres").appendChild(d);msg.textContent=""}
+ catch(e){msg.textContent=errTxt(e)}finally{b.disabled=false}};
+
+$("vguiob").onclick=()=>{const n=$("vprod").value||PLIMP[0]||"Detergente líquido",p=cat.prods[n]||{},A=arosDe(n),ar=(vSel.size?A[[...vSel][0]]:A.find(Boolean))||"",pre=p.precio?" a solo "+String(p.precio).replace(/^Q(\d+)/,"$1 quetzales"):"",tam=p.tam?p.tam.toLowerCase():"galón";
+ const low=n.toLowerCase();let uso,tomas;
+ const G="Pídelo por WhatsApp al 5572-5079.";
+ if(/detergente/.test(low))tomas=[["El galón de "+n+" sobre la lavadora o la pila, con la etiqueta de frente.",3,"Mira esta ropa. Con MAXLIM Detergente líquido"+(ar?" "+ar:"")+" queda limpia."],["Echar el detergente en la tapita o en el agua. Primer plano de la mano.",4,"Solo necesitas una tapita."],["Meter la ropa en la lavadora o tallar en la pila.",4,"Quita la suciedad y las manchas."],["La persona saca la ropa limpia y la huele con una sonrisa.",4,"Y con un aroma que dura."],["Ropa tendida o doblada. Termina con el galón en cámara.",4,"Un galón"+pre+". "+G]];
+ else if(/desinfectante/.test(low))tomas=[["El galón de "+n+" en el piso, con la etiqueta de frente.",3,"Para un piso limpio y desinfectado, MAXLIM."],["Echar el producto en el balde con agua. Primer plano.",4,"Mezcla un poco en el agua."],["La persona trapea el piso o el azulejo, en cámara lenta y desde abajo.",5,"Limpia a fondo y deja un aroma fresco."],["Primer plano del piso brillando, con el reflejo de la luz.",4,"Mira cómo queda."],["La persona sostiene el galón y sonríe a la cámara.",4,"Desinfectante MAXLIM"+pre+". "+G]];
+ else if(/jabón de manos|jabon de manos/.test(low))tomas=[["El galón o dispensador de "+n+" junto al lavamanos.",3,"Manos limpias con MAXLIM."],["La persona pone jabón en la palma de la mano. Primer plano.",3,"Su espuma es suave y rinde."],["Se frota las manos con espuma, bajo el chorro de agua.",5,"Limpia y cuida tus manos."],["Se seca las manos y las huele con una sonrisa.",3,"Con un aroma delicioso."],["Muestra el galón a la cámara.",4,"Jabón de manos MAXLIM"+pre+". "+G]];
+ else if(/suavizante/.test(low))tomas=[["El galón de "+n+" junto a la ropa limpia.",3,"Ropa suave y con aroma, con MAXLIM."],["Echar el suavizante en la tapita o en el agua del último enjuague.",4,"Agrégalo en el último enjuague."],["La persona saca la ropa y la acerca a la cara para olerla.",4,"Suavidad y frescura que se nota."],["Ropa tendida moviéndose con el aire, o ropa doblada.",4,"Tu ropa huele rico por más tiempo."],["Muestra el galón a la cámara.",4,"Suavizante MAXLIM"+pre+". "+G]];
+ else if(/traste/.test(low))tomas=[["Trastes sucios con grasa en el lavaplatos, y el galón de "+n+" al lado.",3,"¿Trastes llenos de grasa? Con MAXLIM sale todo."],["Echar el jabón en la esponja. Primer plano.",3,"Un poquito rinde bastante."],["La persona lava un sartén o plato con mucha espuma.",5,"Quita la grasa sin esfuerzo."],["Enjuagar y mostrar el plato limpio y brillante.",4,"Mira cómo brilla."],["Muestra el galón a la cámara.",4,"Jabón de trastes MAXLIM"+pre+". "+G]];
+ else tomas=[["El galón de "+n+" junto al carro, con la etiqueta de frente.",3,"Tu carro se merece lo mejor, con MAXLIM."],["Aplicar el producto con una esponja o un paño. Primer plano.",4,"Fácil de aplicar."],["La persona lava o abrillanta el carro, con movimientos amplios.",5,"Limpia y protege con un brillo que se nota."],["Primer plano de la pintura o el tablero brillando bajo el sol.",4,"Mira el resultado."],["La persona sostiene el galón y sonríe a la cámara.",4,"MAXLIM "+n+pre+". "+G]];
+ const tot=tomas.reduce((s,t)=>s+t[1],0);
+ let t="🎥 GUION PARA GRABAR · MAXLIM "+n+(ar?" · "+ar:"")+"\n(≈ "+tot+" segundos en total)\n\n";
+ tomas.forEach((s,i)=>{t+="TOMA "+(i+1)+" · "+s[1]+" s\nQué grabar: "+s[0]+"\nQué decir: “"+s[2]+"”\n\n"});
+ t+="CONSEJOS PARA GRABAR\n• Celular en vertical y limpia el lente con un paño.\n• Luz de ventana o de día. Evita la luz de atrás.\n• Que la etiqueta del galón se vea de frente.\n• Cada toma de 3 a 5 s, sin moverte mucho.\n• Pide permiso a la persona que sale en el video.\n\nDESPUÉS EN CAPCUT\n1. Importa las 5 tomas, en orden.\n2. Agrega al final el video de cierre de esta app (precio, QR y link).\n3. Pon música baja y tu voz, o Texto a voz con lo que dice cada toma.\n4. Exporta.";
+ const d=mk("div",null,"card out"),ta=document.createElement("textarea");ta.value=t;ta.style.cssText="width:100%;min-height:360px;font-size:14px;line-height:1.4";
+ const bc=mk("button","📋 Copiar guion","g");bc.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);bc.textContent="Copiado ✔"}catch(e){ta.select();bc.textContent="Selecciona y copia"}};
+ d.append(mk("h3","🎥 Guion para grabar"),ta,bc);$("vguion").innerHTML="";$("vguion").appendChild(d)};
+
+$("vpromb").onclick=()=>{
+ const esc=s=>s;
+ const R=[[/detergente/i,"wide shot showing a full-body smiling Guatemalan woman in a bright laundry room, she pours a capful of blue liquid detergent from the jug into a washing machine, loads the clothes, then takes fresh clean clothes out and smells them happily","una mujer completa, sonriente, echa detergente en la lavadora, saca la ropa limpia y la huele"],
+ [/desinfectante/i,"wide shot showing a full-body smiling Guatemalan man in a bright living room, he pours disinfectant from the jug into a bucket of water, then mops a large shiny tile floor with smooth movements, the floor gleams with light reflections, he smiles at the camera","un hombre completo, sonriente, echa el desinfectante en el balde y trapea todo el piso de azulejo hasta dejarlo brillando"],
+ [/jab[oó]n de manos/i,"medium-wide shot showing a smiling Guatemalan woman standing at a bathroom sink, her face and upper body visible, she pumps hand soap from the jug into her palm, washes her hands with rich foam under running water, then smiles at the camera","una mujer sonriente se lava las manos con mucha espuma frente al lavamanos"],
+ [/suavizante/i,"wide shot showing a full-body smiling Guatemalan woman, she pours fabric softener from the jug into a washing machine, then hangs soft colorful clean clothes on a clothesline in a sunny patio, breathes in the scent of a towel happily","una mujer completa echa suavizante a la ropa y la tiende al sol, oliéndola con una sonrisa"],
+ [/traste|lavavajillas/i,"medium-wide shot showing a smiling Guatemalan woman standing at a bright kitchen sink, face and upper body visible, she squeezes dish soap from the jug onto a sponge, scrubs a greasy frying pan with lots of foam, rinses it and holds it up shining clean, smiling","una mujer sonriente lava un sartén con grasa con mucha espuma y lo muestra brillante"],
+ [/desengrasante/i,"wide shot showing a full-body Guatemalan man in work clothes in a sunny driveway, he applies degreaser from the jug on the dirty wheel and lower part of a car, wipes it with a cloth and the grease disappears, he smiles satisfied at the clean result","un hombre completo limpia la grasa del carro con desengrasante y queda limpio"],
+ [/aromatizante/i,"medium shot showing a smiling Guatemalan woman driver sitting in a clean car with the door open, her face visible, she sprays a fresh air freshener inside the car, breathes in happily and smiles at the camera, bright daylight","una conductora sonriente aromatiza el interior del carro y sonríe a la cámara"],
+ [/tablero|protector/i,"medium shot showing a smiling Guatemalan man leaning inside a car, face and upper body visible, he wipes the dashboard with a cloth and protector from the jug, the dashboard turns shiny and clean, he smiles at the camera, bright daylight","un hombre sonriente limpia y abrillanta el tablero del carro"],
+ [/llantas/i,"wide shot showing a full-body smiling Guatemalan man crouching next to a car in a sunny driveway, he applies tire shine gel with a sponge on the tire, the black rubber turns glossy and deep black, he stands up and smiles at the camera","un hombre completo aplica gel en la llanta y queda negra y brillante"],
+ [/shampoo/i,"wide shot showing a full-body smiling Guatemalan man washing a car with a foam-covered sponge using car wash shampoo from a bucket, lots of white foam, he rinses with a hose and the paint gleams in the sun, he smiles at the camera","un hombre completo lava su carro con mucha espuma y la pintura queda brillando"]];
+ let t="🤖 PROMPTS PARA VIDEO CON IA · MAXLIM\n\nCÓMO USARLOS\n1. Usa un generador que convierta FOTO en VIDEO (imagen a video). Sube la foto real del galón MAXLIM (tomada de Marketing IA → Productos) y pega el prompt.\n2. Si solo escribes el prompt sin foto, la IA inventa el envase y la etiqueta sale con letras raras.\n3. Pide videos de 5 a 8 segundos. Genera 2 o 3 y escoge el mejor.\n4. Revisa que la etiqueta del galón se lea bien. Si sale mal, genera otro.\n5. Agrega precio, WhatsApp y voz en CapCut. Las letras de la IA no se deben usar.\n\n";
+ PL.forEach(n=>{const r=R.find(x=>x[0].test(n)),p=cat.prods[n]||{};if(!r)return;
+  t+="━━━━━━━━━━━━━━━━\nPRODUCTO: "+n+(p.tam?" ("+p.tam+")":"")+"\nQué pasa en el video: "+r[2]+"\n\nPROMPT (cópialo tal cual):\nVertical 9:16 realistic video, 8 seconds, natural bright lighting, handheld smooth camera. "+r[1].charAt(0).toUpperCase()+r[1].slice(1)+". The plastic jug of the product must look exactly like the reference image, same blue label and same shape, do not change or redraw the label. The person is clearly visible, natural realistic movements and hands, friendly look. Latin American setting, vibrant colors. No added text, no subtitles, no watermarks, no extra logos.\n\n"});
+ t+="━━━━━━━━━━━━━━━━\nIDEA: haz 3 videos de 5 a 8 s del mismo producto y júntalos en CapCut con el video de cierre de esta app (precio, QR y link).";
+ const d=mk("div",null,"card out"),ta=document.createElement("textarea");ta.value=t;ta.style.cssText="width:100%;min-height:420px;font-size:13px;line-height:1.4";
+ const bc=mk("button","📋 Copiar todo","g");bc.onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);bc.textContent="Copiado ✔"}catch(e){ta.select();bc.textContent="Selecciona y copia"}};
+ d.append(mk("h3","🤖 Prompts para video con IA"),ta,bc);$("vprom").innerHTML="";$("vprom").appendChild(d)};
+$("vidgo").onclick=async()=>{const idea=$("videa").value.trim(),b=$("vidgo"),msg=$("vmsg2");if(!idea){msg.textContent="Escribe primero tu idea.";return}
+ b.disabled=true;msg.textContent="Escribiendo el guion…";$("vres2").innerHTML="";
+ try{const sample=await claude.use("sample");if(!sample){msg.textContent="La IA no está disponible en esta vista.";return}
+  const lista=PL.map(n=>{const p=cat.prods[n]||{};return n+(p.precio?" "+p.precio:"")+(p.tam?" ("+p.tam+")":"")}).join("; ");
+  const prompt=`Eres director creativo de videos cortos de TikTok y Reels para MAXLIM, productos de limpieza del hogar en Guatemala (galones de detergente líquido, desinfectante, jabón de manos, suavizante de ropa y lavavajillas). Productos y precios: ${lista}.
+Idea del dueño: "${idea}". Duración total: ${$("vdur").value} segundos. Pedidos por WhatsApp +502 5572-5079.
+Crea el guion escena por escena en español. Para cada escena escribe también un prompt en INGLÉS para una herramienta de video con IA (imagen a video o texto a video): describe acción, cámara, luz y ambiente en máximo 40 palabras, sin texto ni logos en pantalla (las IA de video deforman las letras), y menciona que el galón del producto aparece de frente. Además un prompt general en inglés (máx 120 palabras) y una descripción en español para publicar con hashtags. No inventes precios ni promociones que no estén dados.
+Responde SOLO un JSON: {"titulo":"...","escenas":[{"seg":3,"visual":"qué se ve","voz":"qué se dice","texto":"texto corto en pantalla","prompt":"English prompt"}],"prompt_general":"English prompt","descripcion":"descripción con hashtags"}`;
+  const r=await sample.json(prompt),box=$("vres2");
+  const tarjeta=(titulo,texto,extra)=>{const d=mk("div",null,"card out");d.appendChild(mk("h3",titulo));d.appendChild(mk("pre",texto));const a=mk("div",null,"acts"),c=mk("button","📋 Copiar","g");c.onclick=async()=>{try{await navigator.clipboard.writeText(extra||texto);msg.textContent="Copiado ✔"}catch(e){msg.textContent="No se pudo copiar."}};a.appendChild(c);d.appendChild(a);box.appendChild(d)};
+  (r.escenas||[]).forEach((e,i)=>{const d=mk("div",null,"card out");d.appendChild(mk("h3","🎬 Escena "+(i+1)+" · "+(e.seg||"")+" s"));d.appendChild(mk("pre","👀 "+e.visual+"\n🗣️ "+e.voz+"\n🔤 "+e.texto));d.appendChild(mk("h3","Prompt para la IA de video"));d.appendChild(mk("pre",e.prompt));
+   const a=mk("div",null,"acts"),c=mk("button","📋 Copiar prompt","g");c.onclick=async()=>{try{await navigator.clipboard.writeText(String(e.prompt));msg.textContent="Copiado ✔"}catch(er){msg.textContent="No se pudo copiar."}};a.appendChild(c);d.appendChild(a);box.appendChild(d)});
+  if(r.prompt_general)tarjeta("🎯 Prompt general (todo el video)",String(r.prompt_general));
+  if(r.descripcion)tarjeta("📝 Descripción para publicar",String(r.descripcion));
+  box.appendChild(mk("p","Cómo usarlo: abre una herramienta de video con IA (como Veo, Sora, Kling o Runway; cambian seguido), sube la foto de tu galón como imagen inicial, pega el prompt, descarga el video y súbelo a TikTok con la descripción. Revisa que el galón y la etiqueta no salgan deformados.","note"));
+  msg.textContent=""}catch(e){msg.textContent=errTxt(e)}finally{b.disabled=false}};
+function errTxt(e){const m=String(e&&e.message?e.message:"");if(/usage limit|limit reached|rate limit/i.test(m))return"Se alcanzó tu límite de uso de Claude. Espera a que se reinicie (suele tardar unas horas) y vuelve a intentar. Lo que no usa IA, como el catálogo, el PDF y el video con fotos, sí funciona.";return"Error: "+(m||"intenta de nuevo")}
+async function pdfDeJpeg(blob,w,h,r,url){const jpg=new Uint8Array(await blob.arrayBuffer()),enc=new TextEncoder(),W=595,H=Math.round(W*h/w*100)/100,sc=W/w,parts=[],offs=[];let len=0;
+ const add=u=>{parts.push(u);len+=u.length},addS=s=>add(enc.encode(s)),obj=(n,b)=>{offs[n]=len;addS(n+" 0 obj\n"+b+"\nendobj\n")};
+ addS("%PDF-1.4\n");
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+ obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R /Annots [6 0 R] >>");
+ const cs="q "+W+" 0 0 "+H+" 0 0 cm /Im0 Do Q";obj(4,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+ offs[5]=len;addS("5 0 obj\n<< /Type /XObject /Subtype /Image /Width "+w+" /Height "+h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n");add(jpg);addS("\nendstream\nendobj\n");
+ const f=n=>(Math.round(n*100)/100);
+ obj(6,"<< /Type /Annot /Subtype /Link /Rect ["+f(r[0]*sc)+" "+f((h-r[3])*sc)+" "+f(r[2]*sc)+" "+f((h-r[1])*sc)+"] /Border [0 0 0] /A << /S /URI /URI ("+url+") >> >>");
+ const xo=len;let x="xref\n0 7\n0000000000 65535 f \n";for(let i=1;i<=6;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+ addS(x+"trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF");
+ return new Blob(parts,{type:"application/pdf"})}
+function b2d(b){return new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})}
+function d2b(u){const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(!m)throw new Error("Foto dañada en la copia.");const bin=atob(m[2]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m[1]})}
+async function copiaBlob(){const o={app:"maxlim",v:1,fecha:new Date().toISOString(),rpre:cat.rpre||"",combos:cat.combos,prods:{},datos:$("datos").value||""};
+ for(const n of PL){const it=cat.prods[n];if(!it)continue;const fs=[];for(const b of fotosDe(n))fs.push(await b2d(b));o.prods[n]={precio:it.precio||"",tam:it.tam||"",fotos:fs,aros:arosDe(n)}}
+ return new Blob([JSON.stringify(o)],{type:"application/json"})}
+$("bk1").onclick=async()=>{const m=$("bkmsg"),b=$("bk1");b.disabled=true;m.textContent="Preparando la copia…";
+ try{if(!PL.some(n=>fotosDe(n).length||(cat.prods[n]&&cat.prods[n].precio))){m.textContent="Todavía no hay nada que guardar: agrega fotos o precios primero.";return}
+  const blob=await copiaBlob(),nom="maxlim-copia-"+new Date().toISOString().slice(0,10)+".json",f=new File([blob],nom,{type:"application/json"}),mb=(blob.size/1048576).toFixed(1);
+  try{await GUARDAR_ARCHIVO(f,nom);m.textContent="Copia guardada ✔ ("+mb+" MB)."}
+  catch(e){throw e}
+ }catch(e){if(e&&e.name==="AbortError")m.textContent="";else m.textContent="No se pudo guardar la copia. "+errTxt(e)}finally{b.disabled=false}};
+$("bk2").onclick=()=>$("bkf").click();
+$("bkf").onchange=async()=>{const f=$("bkf").files[0],m=$("bkmsg");if(!f)return;m.textContent="Cargando la copia…";
+ try{const o=JSON.parse(await f.text());if(!o||o.app!=="maxlim"||!o.prods)throw new Error("Ese archivo no es una copia de esta app.");let n=0,fot=0;
+  for(const k of PL){const p=o.prods[k];if(!p)continue;const bl=(p.fotos||[]).map(d2b);cat.prods[k]={precio:fmtP(p.precio),tam:p.tam||"",fotos:bl,aros:Array.isArray(p.aros)?p.aros:[]};if(bl.length)cat.prods[k].blob=bl[0];n++;fot+=bl.length}
+  if(Array.isArray(o.combos))cat.combos=o.combos.filter(c=>Array.isArray(c.items)&&c.items.length==3&&c.items.every(x=>PL.includes(x)));
+  if(o.rpre){cat.rpre=o.rpre;$("rpre").value=o.rpre}
+  if(o.datos){$("datos").value=o.datos;try{localStorage.setItem("maxlim-datos",o.datos)}catch(e){}}
+  await guardaCat();pintaProds();pintaCChips();pintaCombos();m.textContent="Copia cargada ✔: "+n+" productos y "+fot+" fotos."
+ }catch(e){m.textContent="No se pudo cargar: "+(e&&e.message?e.message:"archivo inválido")}$("bkf").value=""};
+</script>
+</body>
+</html>
