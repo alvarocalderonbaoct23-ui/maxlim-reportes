@@ -278,30 +278,21 @@ function vRep(){
  <button class="pri" id="dpdf">📄 Descargar PDF de este reporte</button><button id="dcsv" style="width:100%;margin-top:10px">📊 Descargar todos los movimientos (Excel / CSV)</button><button id="dtodo" style="width:100%;margin-top:10px">📦 Descargar TODO (reportes + gráfica)</button><button id="pimp" style="width:100%;margin-top:10px">🖨️ Imprimir / Guardar como PDF</button>
  <p class="note">Estos reportes son una guía para llevar tus números en orden. Para declaraciones a la SAT y libros legales, consulta con un contador.</p>`;
  $("ms").onchange=e=>{mesSel=e.target.value;vRep()};if($("cmpb"))$("cmpb").onclick=()=>{cmpOn=cmpOn?0:1;vRep()};$("rs").onclick=e=>{const b=e.target.closest("button");if(b){repSel=b.dataset.r;vRep()}};$("pimp").onclick=()=>window.print();
- $("dpdf").onclick=async()=>{$("dpdf").disabled=true;const win=abrirVentana();try{const pg=await pdfReporte(rp,pt?"Al "+fTxt(ha):"Del "+fTxt(de)+" al "+fTxt(ha)),blob=await pdfMulti(pg);await guardar(blob,"MAXLIM "+rp.titulo+" "+mesSel+".pdf",win)}catch(e){if(win)try{win.close()}catch(_){}toast("No se pudo crear el PDF")}$("dpdf").disabled=false};
+ $("dpdf").onclick=async()=>{$("dpdf").disabled=true;try{const pg=await pdfReporte(rp,pt?"Al "+fTxt(ha):"Del "+fTxt(de)+" al "+fTxt(ha)),blob=await pdfMulti(pg);await guardar(blob,"MAXLIM "+rp.titulo+" "+mesSel+".pdf")}catch(e){toast("No se pudo crear el PDF")}$("dpdf").disabled=false};
  $("dcsv").onclick=async()=>{const rows=[["Fecha","Tipo","Detalle","Categoría","Forma","Medio","Tipo doc.","Factura","NIT","IVA","Monto"]].concat(S.mov.slice().sort((a,b)=>a.f.localeCompare(b.f)).map(m=>[m.f,TIPOS[m.t].n,m.d||"",m.c?GASTOS[m.c]:"",m.p==="caja"?"Efectivo":m.p==="banco"?"Banco":"Crédito",m.medio?MEDN[m.medio]:"",m.td?TDN[m.td]:"",m.fa||"",m.nit||"",m.iva||"",m.m]));
   const csv="﻿"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");await guardar(new Blob([csv],{type:"text/csv"}),"MAXLIM movimientos.csv")}
- $("dtodo").onclick=async()=>{$("dtodo").disabled=true;const win=abrirVentana();try{const pgs=[];
+ $("dtodo").onclick=async()=>{$("dtodo").disabled=true;try{const pgs=[];
   R.forEach(rr=>{const rp2=reporte(rr[0],de,ha,false),pt2=["bg","cx","ip","nt"].includes(rr[0]);
    paginasReporte(rp2,pt2?"Al "+fTxt(ha):"Del "+fTxt(de)+" al "+fTxt(ha)).forEach(c=>pgs.push(c))});
   pgs.push(paginaGrafico(de,ha));
   pieFooter(pgs);
   const blobs=await Promise.all(pgs.map(p=>new Promise(ok=>p.toBlob(b=>ok({b,w:PW*2,h:PH*2}),"image/jpeg",.92))));
-  const blob=await pdfMulti(blobs);await guardar(blob,"MAXLIM TODO "+mesSel+".pdf",win)}catch(e){if(win)try{win.close()}catch(_){}toast("No se pudo crear el PDF completo")}$("dtodo").disabled=false}}
-function abrirVentana(){try{return window.open("about:blank","_blank")}catch(e){return null}}
-async function guardar(blob,nom,win){
- try{const file=new File([blob],nom,{type:blob.type});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:nom});if(win)try{win.close()}catch(e){}toast("Listo ✔ "+nom);return}
-   catch(e){if(win)try{win.close()}catch(_){}if(e&&e.name==="AbortError"){toast("Cancelado");return}toast("No se pudo compartir: "+(e&&e.message?e.message:e));return}
-  }
- }catch(e){}
- let ok=0;try{const dl=await claude.use("downloads");if(dl){await dl.save({filename:nom,data:blob});ok=1}}catch(e){}
- if(ok){if(win)try{win.close()}catch(e){}toast("Listo ✔ "+nom);return}
+  const blob=await pdfMulti(blobs);await guardar(blob,"MAXLIM TODO "+mesSel+".pdf")}catch(e){toast("No se pudo crear el PDF completo")}$("dtodo").disabled=false}}
+async function guardar(blob,nom){
  const url=URL.createObjectURL(blob);
  try{const a=document.createElement("a");a.href=url;a.download=nom;document.body.appendChild(a);a.click();a.remove()}catch(e){}
- if(win){try{win.location.href=url}catch(e){}}
- toast(win?"Si no se descargó, revisa la pestaña que se abrió: "+nom:"Revisa Descargas: "+nom)}
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ toast("Listo ✔ Revisa Descargas: "+nom)}
 const PW=1240,PH=1605,PRH=44;
 function pieFooter(pages){pages.forEach((p,i)=>{const g=p.getContext("2d");g.setTransform(2,0,0,2,0,0);g.textAlign="center";g.fillStyle="#888";g.font="600 22px Nunito,Arial,sans-serif";g.fillText((S.nombre||"MAXLIM")+" · Documento interno · Página "+(i+1)+" de "+pages.length,PW/2,PH-36)})}
 function paginasReporte(rp,sub){const W=PW,H=PH,RH=PRH,pages=[];let c,x,y;
